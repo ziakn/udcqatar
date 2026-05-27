@@ -61,28 +61,28 @@ export default function BusinessAreas() {
   return (
     <div className="space-y-8">
       {/* Header and Toggle */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-800 pb-4 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 md:flex-row md:items-center">
         <div>
-          <h2 className="text-2xl font-bold text-white">Business Areas & AI Priorities</h2>
-          <p className="text-sm text-slate-400">Mapping UDC's corporate scope to targeted high-impact AI use cases.</p>
+          <h2 className="text-xl font-bold text-brand-navy uppercase tracking-wide">Business Areas & AI Priorities</h2>
+          <p className="text-xs text-slate-500 mt-1">Mapping UDC's corporate scope to targeted high-impact AI use cases.</p>
         </div>
-        <div className="flex rounded-lg bg-brand-slate/85 p-1 border border-brand-gold/10">
+        <div className="flex rounded-lg bg-slate-100 p-1 border border-slate-200 shadow-inner">
           <button
             onClick={() => setActiveTab("areas")}
-            className={`rounded-md px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+            className={`rounded px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
               activeTab === "areas"
-                ? "bg-brand-gold text-brand-navy-dark shadow"
-                : "text-slate-400 hover:text-white"
+                ? "bg-brand-gold text-brand-navy-dark shadow-sm"
+                : "text-slate-550 hover:text-brand-navy"
             }`}
           >
             10 Business Areas
           </button>
           <button
             onClick={() => setActiveTab("cases")}
-            className={`rounded-md px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+            className={`rounded px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
               activeTab === "cases"
-                ? "bg-brand-gold text-brand-navy-dark shadow"
-                : "text-slate-400 hover:text-white"
+                ? "bg-brand-gold text-brand-navy-dark shadow-sm"
+                : "text-slate-550 hover:text-brand-navy"
             }`}
           >
             11 AI Use Cases (Matrix)
@@ -102,52 +102,52 @@ export default function BusinessAreas() {
                   onClick={() => setSelectedArea(area.id)}
                   className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
                     selectedArea === area.id
-                      ? "bg-brand-slate border-brand-gold text-white shadow-lg"
-                      : "bg-brand-slate/30 border-slate-800/80 text-slate-400 hover:bg-brand-slate/40 hover:text-slate-200"
+                      ? "bg-white border-brand-gold text-brand-navy shadow-sm"
+                      : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-brand-navy"
                   }`}
                 >
                   <span className="text-2xl">{area.icon}</span>
-                  <span className="font-semibold text-sm">{area.name}</span>
+                  <span className="font-bold text-xs uppercase tracking-wider">{area.name}</span>
                 </button>
               ))}
             </div>
 
             {/* Area Details View */}
-            <div className="lg:col-span-2 rounded-2xl border border-brand-gold/20 bg-brand-slate/40 p-6 md:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 md:p-8 flex flex-col justify-between shadow-xs">
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
                   <span className="text-4xl">{currentArea.icon}</span>
-                  <h3 className="text-2xl font-bold text-white">{currentArea.name}</h3>
+                  <h3 className="text-2xl font-bold text-brand-navy">{currentArea.name}</h3>
                 </div>
                 
-                <div className="h-px bg-slate-850" />
+                <div className="h-px bg-slate-200" />
 
                 <div className="space-y-4">
                   <div>
-                    <h4 className="text-xs uppercase tracking-wider text-brand-gold-light font-semibold mb-2">Main Corporate Tasks</h4>
-                    <p className="text-slate-300 font-light leading-relaxed">{currentArea.tasks}</p>
+                    <h4 className="text-xs uppercase tracking-wider text-brand-gold-dark font-extrabold mb-2">Main Corporate Tasks</h4>
+                    <p className="text-slate-650 text-sm font-light leading-relaxed">{currentArea.tasks}</p>
                   </div>
 
                   <div>
-                    <h4 className="text-xs uppercase tracking-wider text-brand-gold-light font-semibold mb-2">Documents & Data Handled</h4>
-                    <p className="text-slate-300 font-light leading-relaxed">{currentArea.docs}</p>
+                    <h4 className="text-xs uppercase tracking-wider text-brand-gold-dark font-extrabold mb-2">Documents & Data Handled</h4>
+                    <p className="text-slate-650 text-sm font-light leading-relaxed">{currentArea.docs}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 border-t border-slate-800/60 pt-4 flex justify-between items-center text-xs text-slate-400">
+              <div className="mt-8 border-t border-slate-200 pt-4 flex justify-between items-center text-xs text-slate-500">
                 <span>UDC Corporate Schema</span>
-                <span className="text-brand-gold">Click another area to inspect</span>
+                <span className="text-brand-gold-dark font-semibold">Click another area to inspect</span>
               </div>
             </div>
           </div>
 
           {/* Working Assumption Box */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/30 p-5 space-y-2">
-            <h4 className="text-xs uppercase tracking-wider font-extrabold text-brand-gold-light flex items-center gap-1.5">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2 shadow-xs">
+            <h4 className="text-xs uppercase tracking-wider font-extrabold text-brand-gold-dark flex items-center gap-1.5">
               <span>⚠️</span> Technical Working Assumption
             </h4>
-            <p className="text-xs text-slate-300 font-light leading-relaxed">
+            <p className="text-xs text-slate-600 font-light leading-relaxed">
               We do not yet know the exact ERP, CRM, and CMMS systems UDC uses. The recommendations assume modern systems that can connect through APIs. A short discovery phase (Phase 1) will check and audit connection points.
             </p>
           </div>
@@ -158,11 +158,11 @@ export default function BusinessAreas() {
       {activeTab === "cases" && (
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Scatter Plot Card */}
-          <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-brand-slate/20 p-4 md:p-6 flex flex-col justify-between">
+          <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-4 md:p-6 flex flex-col justify-between shadow-xs">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm font-semibold text-white">Impact-Effort Priority Matrix</span>
-                <div className="flex gap-4 text-xs">
+                <span className="text-xs font-bold text-brand-navy uppercase tracking-wider">Impact-Effort Priority Matrix</span>
+                <div className="flex gap-4 text-xs font-semibold">
                   <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Quick Win</span>
                   <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-brand-gold" /> Strategic Bet</span>
                   <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-blue-500" /> Fill-in</span>
@@ -170,44 +170,42 @@ export default function BusinessAreas() {
               </div>
 
               {/* The interactive SVG plot */}
-              <div className="relative aspect-[16/10] w-full border border-slate-800 bg-brand-navy-dark/80 rounded-xl p-6 select-none overflow-hidden">
+              <div className="relative aspect-[16/10] w-full border border-slate-200 bg-slate-50 rounded-xl p-6 select-none overflow-hidden">
                 {/* Quadrants labels overlay */}
                 <div className="absolute top-4 left-4 pointer-events-none">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-400/40">Quick Wins</span>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-600/60">Quick Wins</span>
                 </div>
                 <div className="absolute top-4 right-4 pointer-events-none text-right">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-brand-gold/40">Strategic Bets</span>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-brand-gold-dark/60">Strategic Bets</span>
                 </div>
                 <div className="absolute bottom-4 left-4 pointer-events-none">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-blue-400/30">Fill-ins</span>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-blue-600/50">Fill-ins</span>
                 </div>
                 <div className="absolute bottom-4 right-4 pointer-events-none text-right">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-red-500/25">Avoid (High Effort / Low Value)</span>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-red-500/50">Avoid (High Effort)</span>
                 </div>
 
                 {/* Grid Axes Lines */}
                 <svg className="absolute inset-0 h-full w-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
                   {/* Grid quadrants splitting lines */}
-                  <line x1="50" y1="0" x2="50" y2="100" stroke="#1E293B" strokeWidth="0.5" strokeDasharray="3,3" />
-                  <line x1="0" y1="50" x2="100" y2="50" stroke="#1E293B" strokeWidth="0.5" strokeDasharray="3,3" />
+                  <line x1="50" y1="0" x2="50" y2="100" stroke="#CBD5E1" strokeWidth="0.5" strokeDasharray="3,3" />
+                  <line x1="0" y1="50" x2="100" y2="50" stroke="#CBD5E1" strokeWidth="0.5" strokeDasharray="3,3" />
                 </svg>
 
                 {/* SVG Coordinate elements */}
                 <div className="relative h-full w-full">
                   {useCases.map((uc) => {
-                    // map coordinates to percent values
-                    // SVG coordinates: y is 0 at top, so height = 100 - impact
                     const left = uc.effort;
                     const bottom = uc.impact;
                     
-                    let dotColor = "bg-emerald-500 shadow-emerald-500/30";
-                    let ringColor = "ring-emerald-500/30 group-hover:ring-emerald-500/50";
+                    let dotColor = "bg-emerald-500 shadow-emerald-500/20";
+                    let ringColor = "ring-emerald-500/20 group-hover:ring-emerald-500/40";
                     if (uc.type === "Strategic Bet") {
-                      dotColor = "bg-brand-gold shadow-brand-gold/30";
-                      ringColor = "ring-brand-gold/30 group-hover:ring-brand-gold/50";
+                      dotColor = "bg-brand-gold shadow-brand-gold/20";
+                      ringColor = "ring-brand-gold/20 group-hover:ring-brand-gold/40";
                     } else if (uc.type === "Fill-in") {
-                      dotColor = "bg-blue-500 shadow-blue-500/30";
-                      ringColor = "ring-blue-500/30 group-hover:ring-blue-500/50";
+                      dotColor = "bg-blue-500 shadow-blue-500/20";
+                      ringColor = "ring-blue-500/20 group-hover:ring-blue-500/40";
                     }
 
                     const isSelected = selectedCase === uc.id;
@@ -227,7 +225,7 @@ export default function BusinessAreas() {
                           <span className={`h-2.5 w-2.5 rounded-full ${dotColor} transition-transform group-hover:scale-110`} />
                           
                           {/* Label tooltip */}
-                          <span className={`absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-slate-950 px-2 py-0.5 text-[9px] text-white border border-slate-800 transition-opacity pointer-events-none ${
+                          <span className={`absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-brand-navy text-white px-2 py-0.5 text-[9px] border border-brand-navy-dark transition-opacity pointer-events-none ${
                             isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"
                           }`}>
                             {uc.id}. {uc.area}
@@ -247,56 +245,56 @@ export default function BusinessAreas() {
               </div>
             </div>
             
-            <div className="text-xs text-slate-400 mt-4 border-t border-slate-800/40 pt-4 font-light">
-              <strong className="text-brand-gold-light">Board Strategy Tip:</strong> Start with <strong className="text-emerald-400">Quick Wins</strong> (Top-Left) in the first 12 months (e.g. Procurement Copilot, Supplier Onboarding) to yield fast ROI before pursuing <strong className="text-brand-gold">Strategic Bets</strong>.
+            <div className="text-xs text-slate-550 mt-4 border-t border-slate-200 pt-4 font-light">
+              <strong className="text-brand-gold-dark">Board Strategy Tip:</strong> Start with <strong className="text-emerald-600">Quick Wins</strong> (Top-Left) in the first 12 months (e.g. Procurement Copilot, Supplier Onboarding) to yield fast ROI before pursuing <strong className="text-brand-gold-dark">Strategic Bets</strong>.
             </div>
           </div>
 
           {/* Details Sidebar Card */}
-          <div className="rounded-2xl border border-brand-gold/20 bg-brand-slate/40 p-6 flex flex-col justify-between">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-xs">
             <div className="space-y-6">
               <div>
-                <span className="rounded-full bg-brand-navy-dark border border-brand-gold/15 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase text-brand-gold-light">
+                <span className="rounded bg-brand-gold-light/65 border border-brand-gold/25 px-2.5 py-0.5 text-[9px] font-bold tracking-wider uppercase text-brand-gold-dark">
                   {currentCase.area} Use Case #{currentCase.id}
                 </span>
-                <h3 className="text-xl font-bold text-white mt-2">{currentCase.title}</h3>
-                <span className={`inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded mt-1.5 ${
+                <h3 className="text-xl font-bold text-brand-navy mt-2">{currentCase.title}</h3>
+                <span className={`inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded mt-1.5 ${
                   currentCase.type === "Quick Win" 
-                    ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" 
+                    ? "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20" 
                     : currentCase.type === "Strategic Bet"
-                    ? "bg-brand-gold/10 text-brand-gold-light border border-brand-gold/20"
-                    : "bg-blue-500/10 text-blue-400 border border-blue-500/20"
+                    ? "bg-brand-gold-light/50 text-brand-gold-dark border border-brand-gold/30"
+                    : "bg-blue-500/10 text-blue-600 border border-blue-500/20"
                 }`}>
                   {currentCase.type}
                 </span>
               </div>
 
-              <div className="h-px bg-slate-800" />
+              <div className="h-px bg-slate-200" />
 
               <div className="space-y-4">
                 <div>
                   <h4 className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">What the AI does</h4>
-                  <p className="text-slate-300 text-sm font-light leading-relaxed">{currentCase.desc}</p>
+                  <p className="text-slate-650 text-sm font-light leading-relaxed">{currentCase.desc}</p>
                 </div>
 
                 <div>
                   <h4 className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">Inputs Needed</h4>
-                  <p className="text-slate-300 text-sm font-light">{currentCase.inputs}</p>
+                  <p className="text-slate-650 text-sm font-light">{currentCase.inputs}</p>
                 </div>
 
                 <div>
                   <h4 className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">Outputs Generated</h4>
-                  <p className="text-slate-300 text-sm font-light">{currentCase.outputs}</p>
+                  <p className="text-slate-650 text-sm font-light">{currentCase.outputs}</p>
                 </div>
 
                 <div>
-                  <h4 className="text-xs uppercase tracking-wider text-brand-gold-light font-semibold mb-1">Main KPI Target</h4>
-                  <p className="text-emerald-400 text-sm font-semibold">{currentCase.kpi}</p>
+                  <h4 className="text-xs uppercase tracking-wider text-brand-gold-dark font-semibold mb-1">Main KPI Target</h4>
+                  <p className="text-emerald-600 text-sm font-semibold">{currentCase.kpi}</p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 border-t border-slate-800/60 pt-4 text-center text-xs text-slate-500 font-light">
+            <div className="mt-8 border-t border-slate-200 pt-4 text-center text-xs text-slate-400 font-light">
               Click a dot in the chart to inspect use case
             </div>
           </div>

@@ -84,16 +84,16 @@ export default function ProcurementWorkflow() {
     <div className="space-y-12">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-white">Procurement Copilot & Responsibility Model</h2>
-        <p className="text-sm text-slate-400">Illustrating how human officers retain authority while AI accelerators automate routine tasks.</p>
+        <h2 className="text-xl font-bold text-brand-navy uppercase tracking-wide">Procurement Copilot & Responsibility Model</h2>
+        <p className="text-xs text-slate-500 mt-1">Illustrating how human officers retain authority while AI accelerators automate routine tasks.</p>
       </div>
 
       {/* Swimlane Stepper */}
       <div className="space-y-6">
-        <div className="text-xs uppercase font-bold text-slate-500 tracking-wider">Interactive 5-Stage Assisted Procurement Process</div>
+        <div className="text-[10px] uppercase font-bold text-slate-550 tracking-wider">Interactive 5-Stage Assisted Procurement Process</div>
         
         {/* Step Buttons */}
-        <div className="grid grid-cols-5 gap-2 border-b border-slate-800 pb-4">
+        <div className="grid grid-cols-5 gap-2 border-b border-slate-200 pb-4">
           {workflow.map((step) => {
             const isSelected = activeStage === step.stage;
             return (
@@ -102,12 +102,12 @@ export default function ProcurementWorkflow() {
                 onClick={() => setActiveStage(step.stage)}
                 className={`text-center py-3 rounded-lg border transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-brand-slate border-brand-gold text-white shadow-md scale-102"
-                    : "bg-brand-slate/10 border-slate-800/60 text-slate-400 hover:bg-brand-slate/20 hover:text-slate-200"
+                    ? "bg-white border-brand-gold text-brand-navy shadow-sm scale-102"
+                    : "bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-brand-navy"
                 }`}
               >
-                <div className="text-[10px] uppercase font-semibold text-brand-gold-light">Stage 0{step.stage}</div>
-                <div className="text-xs font-bold truncate px-1">{step.stageName}</div>
+                <div className="text-[10px] uppercase font-bold text-brand-gold-dark">Stage 0{step.stage}</div>
+                <div className="text-xs font-bold text-slate-700 truncate px-1">{step.stageName}</div>
               </button>
             );
           })}
@@ -116,32 +116,32 @@ export default function ProcurementWorkflow() {
         {/* Parallel Human vs AI Card */}
         <div className="grid gap-6 md:grid-cols-2">
           {/* Human Responsibility Card */}
-          <div className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6 flex flex-col justify-between">
+          <div className="rounded-2xl border border-blue-200 bg-white p-6 flex flex-col justify-between shadow-xs">
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-blue-400">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-400/10 text-xs font-extrabold border border-blue-400/20">H</span>
+              <div className="flex items-center gap-2 text-blue-600">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 text-xs font-extrabold border border-blue-200">H</span>
                 <span className="text-xs uppercase tracking-wider font-extrabold">Human Officer (Decides)</span>
               </div>
-              <h3 className="text-xl font-bold text-white">{currentStep.humanTitle}</h3>
-              <p className="text-slate-300 text-sm font-light leading-relaxed">{currentStep.humanDesc}</p>
+              <h3 className="text-lg font-bold text-brand-navy">{currentStep.humanTitle}</h3>
+              <p className="text-slate-650 text-xs font-light leading-relaxed">{currentStep.humanDesc}</p>
             </div>
-            <div className="mt-8 border-t border-blue-500/10 pt-3 text-[10px] text-blue-400/75 italic">
+            <div className="mt-8 border-t border-slate-100 pt-3 text-[10px] text-blue-600/75 italic">
               Human staff maintain 100% control, signoff, and oversight
             </div>
           </div>
 
           {/* AI Assistance Card */}
-          <div className="rounded-2xl border border-brand-gold/30 bg-brand-gold/5 p-6 flex flex-col justify-between gold-pulse-glow">
+          <div className="rounded-2xl border border-brand-gold/35 bg-white p-6 flex flex-col justify-between shadow-xs">
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-brand-gold-light">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-gold/10 text-xs font-extrabold border border-brand-gold/20">AI</span>
+              <div className="flex items-center gap-2 text-brand-gold-dark">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-gold-light text-xs font-extrabold border border-brand-gold/30">AI</span>
                 <span className="text-xs uppercase tracking-wider font-extrabold">AI Copilot (Speeds Up)</span>
               </div>
-              <h3 className="text-xl font-bold text-white">{currentStep.aiTitle}</h3>
-              <p className="text-slate-300 text-sm font-light leading-relaxed">{currentStep.aiDesc}</p>
+              <h3 className="text-lg font-bold text-brand-navy">{currentStep.aiTitle}</h3>
+              <p className="text-slate-650 text-xs font-light leading-relaxed">{currentStep.aiDesc}</p>
             </div>
-            <div className="mt-8 border-t border-brand-gold/10 pt-3 flex justify-between items-center text-[10px]">
-              <span className="text-brand-gold font-semibold uppercase">{currentStep.kpiGain}</span>
+            <div className="mt-8 border-t border-slate-100 pt-3 flex justify-between items-center text-[10px]">
+              <span className="text-brand-gold-dark font-extrabold uppercase">{currentStep.kpiGain}</span>
               <span className="text-slate-500 italic">Automated routine pipeline work</span>
             </div>
           </div>
@@ -151,27 +151,27 @@ export default function ProcurementWorkflow() {
       {/* Cross-Departmental Matrix */}
       <div className="space-y-6">
         <div>
-          <h3 className="text-xl font-bold text-white border-b border-slate-800 pb-2">Human-AI Collaboration Across Departments</h3>
-          <p className="text-sm text-slate-400 mt-1">Extending the same role boundaries (Human Decides, AI Accelerates) to all divisions.</p>
+          <h3 className="text-xl font-bold text-brand-navy border-b border-slate-200 pb-2 uppercase tracking-wide">Human-AI Collaboration Across Departments</h3>
+          <p className="text-xs text-slate-500 mt-1">Extending the same role boundaries (Human Decides, AI Accelerates) to all divisions.</p>
         </div>
-        <div className="overflow-x-auto rounded-xl border border-slate-800 bg-brand-slate/15">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-850 bg-slate-900/60 text-slate-400 font-bold uppercase tracking-wider">
+              <tr className="border-b border-slate-200 bg-slate-50 text-slate-550 font-bold uppercase tracking-wider">
                 <th className="p-4 w-1/4">Business Area</th>
                 <th className="p-4 w-3/8">Human Responsibility</th>
                 <th className="p-4 w-3/8">AI Automation</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-850 text-slate-300 font-light">
+            <tbody className="divide-y divide-slate-200 text-slate-650 font-light">
               {matrix.map((item, idx) => (
-                <tr key={idx} className="hover:bg-brand-slate/20 transition-all">
-                  <td className="p-4 font-semibold text-white flex items-center gap-2">
-                    <span className="text-lg bg-brand-navy-dark p-1 rounded border border-slate-800">{item.icon}</span>
+                <tr key={idx} className="hover:bg-slate-50/50 transition-all">
+                  <td className="p-4 font-bold text-brand-navy flex items-center gap-2">
+                    <span className="text-lg bg-slate-50 p-1 rounded border border-slate-200">{item.icon}</span>
                     {item.area}
                   </td>
                   <td className="p-4 leading-relaxed">{item.humanRole}</td>
-                  <td className="p-4 leading-relaxed text-brand-gold-light">{item.aiRole}</td>
+                  <td className="p-4 leading-relaxed text-brand-gold-dark font-semibold">{item.aiRole}</td>
                 </tr>
               ))}
             </tbody>

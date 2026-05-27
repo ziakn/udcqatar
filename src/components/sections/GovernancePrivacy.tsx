@@ -52,19 +52,19 @@ export default function GovernancePrivacy() {
   return (
     <div className="space-y-8">
       {/* Header and Toggle */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-800 pb-4 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 md:flex-row md:items-center">
         <div>
-          <h2 className="text-2xl font-bold text-white">Governance, Privacy & Risk Controls</h2>
-          <p className="text-sm text-slate-400">Strict alignment with Qatar regulatory acts (PDPL, QFMA, CRA) and program risk mitigation.</p>
+          <h2 className="text-2xl font-bold text-brand-navy">Governance, Privacy & Risk Controls</h2>
+          <p className="text-sm text-slate-555">Strict alignment with Qatar regulatory acts (PDPL, QFMA, CRA) and program risk mitigation.</p>
         </div>
         
-        <div className="flex rounded-lg bg-brand-slate/85 p-1 border border-brand-gold/10">
+        <div className="flex rounded-lg bg-slate-100 p-1 border border-slate-200">
           <button
             onClick={() => setActiveTab("compliance")}
             className={`rounded-md px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
               activeTab === "compliance"
-                ? "bg-brand-gold text-brand-navy-dark shadow"
-                : "text-slate-400 hover:text-white"
+                ? "bg-white text-brand-navy border border-slate-200 shadow-sm"
+                : "text-slate-500 hover:text-brand-navy"
             }`}
           >
             Compliance Pillars
@@ -73,8 +73,8 @@ export default function GovernancePrivacy() {
             onClick={() => setActiveTab("risks")}
             className={`rounded-md px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
               activeTab === "risks"
-                ? "bg-brand-gold text-brand-navy-dark shadow"
-                : "text-slate-400 hover:text-white"
+                ? "bg-white text-brand-navy border border-slate-200 shadow-sm"
+                : "text-slate-500 hover:text-brand-navy"
             }`}
           >
             Risk Heatmap (9 Risks)
@@ -87,13 +87,13 @@ export default function GovernancePrivacy() {
         <div className="space-y-6">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
             {pillars.map((pillar, idx) => (
-              <div key={idx} className="rounded-xl border border-slate-800 bg-brand-slate/25 p-5 space-y-4 hover:border-brand-gold/30 transition-all flex flex-col justify-between gold-border-glow">
+              <div key={idx} className="rounded-xl border border-slate-200 bg-white p-5 space-y-4 hover:border-brand-gold/50 transition-all flex flex-col justify-between shadow-sm gold-border-glow">
                 <div className="space-y-2">
-                  <span className="text-3xl bg-brand-navy-dark border border-slate-800 p-2 rounded-lg inline-block">{pillar.icon}</span>
-                  <h3 className="font-bold text-sm text-white pt-1">{pillar.title}</h3>
-                  <p className="text-xs text-slate-400 font-light leading-relaxed">{pillar.desc}</p>
+                  <span className="text-3xl bg-slate-55 border border-slate-200 p-2 rounded-lg inline-block">{pillar.icon}</span>
+                  <h3 className="font-bold text-sm text-brand-navy pt-1">{pillar.title}</h3>
+                  <p className="text-xs text-slate-600 font-light leading-relaxed">{pillar.desc}</p>
                 </div>
-                <span className="inline-block text-[9px] uppercase tracking-wider font-extrabold text-brand-gold-light border-t border-slate-800/60 pt-2 mt-3">
+                <span className="inline-block text-[9px] uppercase tracking-wider font-extrabold text-brand-gold border-t border-slate-100 pt-2 mt-3">
                   ⚖️ {pillar.law}
                 </span>
               </div>
@@ -101,11 +101,11 @@ export default function GovernancePrivacy() {
           </div>
 
           {/* External Data Policy Card */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/30 p-5 space-y-2">
-            <h4 className="text-xs uppercase tracking-wider font-extrabold text-white flex items-center gap-1.5">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-2">
+            <h4 className="text-xs uppercase tracking-wider font-extrabold text-brand-navy flex items-center gap-1.5">
               <span>🌐</span> External Data Scraping & Feed Policy (Market Prices)
             </h4>
-            <p className="text-xs text-slate-300 font-light leading-relaxed">
+            <p className="text-xs text-slate-600 font-light leading-relaxed">
               Where UDC needs market comparison data (for example, competing property prices), the program will use licensed APIs or partner feeds wherever possible. If we have to scrape public sites, we will respect robots.txt and site terms, take only non-personal aggregate numbers, and ask Legal to review before using the data.
             </p>
           </div>
@@ -117,18 +117,18 @@ export default function GovernancePrivacy() {
         <div className="grid gap-8 lg:grid-cols-5">
           
           {/* Heatmap Grid (Left 3 cols) */}
-          <div className="lg:col-span-3 rounded-2xl border border-slate-800 bg-brand-slate/10 p-5 space-y-4">
-            <div className="flex justify-between items-center text-xs text-slate-400">
+          <div className="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-sm">
+            <div className="flex justify-between items-center text-xs text-slate-500">
               <span>Likelihood vs Impact Heatmap Matrix</span>
-              <div className="flex gap-3 text-[10px]">
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-500" /> High</span>
+              <div className="flex gap-3 text-[10px] font-medium">
+                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-rose-500" /> High</span>
                 <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-500" /> Medium</span>
-                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Low</span>
+                <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-600" /> Low</span>
               </div>
             </div>
 
             {/* 5x5 Heatmap Matrix */}
-            <div className="relative aspect-square w-full max-w-[450px] mx-auto grid grid-cols-5 grid-rows-5 gap-1.5 border-l-2 border-b-2 border-slate-700 pl-4 pb-4">
+            <div className="relative aspect-square w-full max-w-[450px] mx-auto grid grid-cols-5 grid-rows-5 gap-1.5 border-l-2 border-b-2 border-slate-300 pl-4 pb-4">
               
               {/* Build cells */}
               {Array.from({ length: 5 }, (_, rIdx) => {
@@ -142,11 +142,11 @@ export default function GovernancePrivacy() {
                   // Yellow (Med): sum >= 5
                   // Green (Low): sum < 5
                   const sum = likelihoodVal + impactVal;
-                  let bgClass = "bg-emerald-500/10 border-emerald-500/15";
+                  let bgClass = "bg-emerald-50/70 border-emerald-100";
                   if (sum >= 8) {
-                    bgClass = "bg-red-500/20 border-red-500/30";
+                    bgClass = "bg-rose-50 border-rose-100";
                   } else if (sum >= 6) {
-                    bgClass = "bg-amber-500/20 border-amber-500/30";
+                    bgClass = "bg-amber-50 border-amber-100";
                   }
 
                   return (
@@ -160,10 +160,10 @@ export default function GovernancePrivacy() {
                           <button
                             key={risk.id}
                             onClick={() => setSelectedRiskId(risk.id)}
-                            className={`flex h-6 w-6 items-center justify-center rounded-full text-[9px] font-bold border transition-all cursor-pointer ${
+                            className={`flex h-6 w-6 items-center justify-center rounded-full text-[9px] font-extrabold border transition-all cursor-pointer ${
                               isSelected
-                                ? "bg-white text-brand-navy-dark border-brand-gold scale-110 shadow-lg z-10"
-                                : "bg-brand-navy-dark text-slate-300 border-slate-700 hover:border-brand-gold-light"
+                                ? "bg-brand-navy text-white border-brand-gold scale-110 shadow-md z-10"
+                                : "bg-slate-200 text-slate-700 border-slate-350 hover:bg-slate-300 hover:text-brand-navy"
                             }`}
                           >
                             {risk.id}
@@ -176,61 +176,61 @@ export default function GovernancePrivacy() {
               })}
 
               {/* Y Axis Label */}
-              <div className="absolute -left-9 top-1/2 -rotate-90 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <div className="absolute -left-9 top-1/2 -rotate-90 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                 Impact / Severity
               </div>
 
               {/* X Axis Label */}
-              <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                 Likelihood / Probability
               </div>
             </div>
 
             {/* Axes ticks label */}
-            <div className="flex justify-between items-center text-[9px] font-semibold text-slate-500 uppercase tracking-widest mt-2 max-w-[450px] mx-auto px-6">
+            <div className="flex justify-between items-center text-[9px] font-semibold text-slate-450 uppercase tracking-widest mt-2 max-w-[450px] mx-auto px-6">
               <span>Low likelihood</span>
               <span>High likelihood</span>
             </div>
           </div>
 
           {/* Risk Mitigation Details (Right 2 cols) */}
-          <div className="lg:col-span-2 rounded-2xl border border-brand-gold/25 bg-brand-slate/40 p-6 flex flex-col justify-between gold-pulse-glow">
+          <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-sm gold-border-glow">
             <div className="space-y-6">
               <div>
-                <span className="rounded-full bg-slate-900 border border-slate-800 px-2.5 py-0.5 text-[9px] font-extrabold uppercase text-slate-300 tracking-wider">
+                <span className="rounded-full bg-slate-50 border border-slate-200 px-2.5 py-0.5 text-[9px] font-extrabold uppercase text-slate-650 tracking-wider">
                   Risk mitigation lookup
                 </span>
-                <h3 className="text-xl font-bold text-white mt-2">Risk {currentRisk.id}</h3>
-                <h4 className="text-sm font-semibold text-slate-200 mt-1 leading-snug">{currentRisk.name}</h4>
+                <h3 className="text-xl font-bold text-brand-navy mt-2">Risk {currentRisk.id}</h3>
+                <h4 className="text-sm font-bold text-slate-700 mt-1 leading-snug">{currentRisk.name}</h4>
               </div>
 
-              <div className="h-px bg-slate-800" />
+              <div className="h-px bg-slate-250" />
 
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="bg-brand-navy-dark/50 p-2.5 rounded border border-slate-850">
-                    <span className="text-[9px] uppercase tracking-wider text-slate-400 block">Likelihood</span>
-                    <span className="font-semibold text-white">{currentRisk.likelihood} / 5</span>
+                  <div className="bg-slate-50 p-2.5 rounded border border-slate-200">
+                    <span className="text-[9px] uppercase tracking-wider text-slate-500 block">Likelihood</span>
+                    <span className="font-bold text-brand-navy">{currentRisk.likelihood} / 5</span>
                   </div>
-                  <div className="bg-brand-navy-dark/50 p-2.5 rounded border border-slate-850">
-                    <span className="text-[9px] uppercase tracking-wider text-slate-400 block">Impact</span>
-                    <span className="font-semibold text-white">{currentRisk.impact} / 5</span>
+                  <div className="bg-slate-50 p-2.5 rounded border border-slate-200">
+                    <span className="text-[9px] uppercase tracking-wider text-slate-500 block">Impact</span>
+                    <span className="font-bold text-brand-navy">{currentRisk.impact} / 5</span>
                   </div>
                 </div>
 
                 <div>
                   <h5 className="text-[10px] uppercase tracking-wider text-brand-gold font-bold mb-1">Corporate Mitigation Plan</h5>
-                  <p className="text-slate-300 text-xs font-light leading-relaxed">{currentRisk.mitigation}</p>
+                  <p className="text-slate-600 text-xs font-light leading-relaxed">{currentRisk.mitigation}</p>
                 </div>
 
                 <div>
                   <h5 className="text-[10px] uppercase tracking-wider text-brand-gold font-bold mb-0.5">Assigned Owner</h5>
-                  <p className="text-slate-200 text-xs font-medium">👤 {currentRisk.owner}</p>
+                  <p className="text-brand-navy text-xs font-bold">👤 {currentRisk.owner}</p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 border-t border-slate-850 pt-4 text-center text-[10px] text-slate-500 font-light">
+            <div className="mt-8 border-t border-slate-100 pt-4 text-center text-[10px] text-slate-400 font-light">
               Click risk bubbles R1–R9 inside the matrix grid to inspect mitigation steps
             </div>
           </div>

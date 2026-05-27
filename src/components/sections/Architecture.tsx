@@ -89,15 +89,15 @@ export default function Architecture() {
     <div className="space-y-12">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-white">System Architecture & Document Hub</h2>
-        <p className="text-sm text-slate-400">Enterprise RAG architecture layout and structural components.</p>
+        <h2 className="text-xl font-bold text-brand-navy uppercase tracking-wide">System Architecture & Document Hub</h2>
+        <p className="text-xs text-slate-500 mt-1">Enterprise RAG architecture layout and structural components.</p>
       </div>
 
       {/* Layer Stack Diagram & Info Card */}
       <div className="grid gap-8 lg:grid-cols-5">
         {/* Layer Stack (Left side) */}
         <div className="lg:col-span-3 flex flex-col gap-3 justify-center">
-          <div className="text-xs uppercase font-bold text-slate-500 tracking-wider mb-1">Interactive System Architecture Stack</div>
+          <div className="text-[10px] uppercase font-bold text-slate-550 tracking-wider mb-1">Interactive System Architecture Stack</div>
           {layers.map((layer) => {
             const isSelected = selectedLayer === layer.id;
             return (
@@ -106,20 +106,16 @@ export default function Architecture() {
                 onClick={() => setSelectedLayer(layer.id)}
                 className={`w-full text-left p-4 rounded-xl border transition-all duration-300 relative cursor-pointer overflow-hidden ${
                   isSelected
-                    ? "bg-brand-slate/85 border-brand-gold text-white shadow-xl translate-x-2"
-                    : "bg-brand-slate/20 border-slate-800/80 text-slate-400 hover:bg-brand-slate/30 hover:border-slate-700/80"
+                    ? "bg-white border-brand-gold text-brand-navy shadow-md translate-x-2"
+                    : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300"
                 }`}
               >
-                {/* Background glow for selected layer */}
-                {isSelected && (
-                  <div className="absolute inset-0 bg-radial from-brand-gold/10 to-transparent pointer-events-none" />
-                )}
                 <div className="flex items-start gap-3 relative z-10">
                   <span className="text-xl pt-0.5">{layer.icon}</span>
                   <div className="space-y-0.5">
-                    <span className="text-[10px] uppercase font-semibold text-brand-gold-light tracking-wide">Layer 0{layer.id}</span>
-                    <h3 className="font-bold text-sm text-white">{layer.name}</h3>
-                    <p className="text-xs text-slate-400 font-light truncate max-w-md">{layer.subtitle}</p>
+                    <span className="text-[10px] uppercase font-bold text-brand-gold-dark tracking-wide">Layer 0{layer.id}</span>
+                    <h3 className="font-bold text-sm text-brand-navy">{layer.name}</h3>
+                    <p className="text-xs text-slate-500 font-light truncate max-w-md">{layer.subtitle}</p>
                   </div>
                 </div>
               </button>
@@ -128,26 +124,26 @@ export default function Architecture() {
         </div>
 
         {/* Selected Layer Info Card (Right side) */}
-        <div className="lg:col-span-2 rounded-2xl border border-brand-gold/20 bg-brand-slate/40 p-6 flex flex-col justify-between gold-pulse-glow">
+        <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-xs">
           <div className="space-y-6">
             <div>
               <span className="text-3xl">{activeLayer.icon}</span>
-              <span className="block text-[10px] uppercase font-bold text-brand-gold-light tracking-wider mt-2">Selected Layer Details</span>
-              <h3 className="text-xl font-bold text-white mt-1">{activeLayer.name}</h3>
-              <p className="text-xs text-slate-400 mt-1 italic">{activeLayer.subtitle}</p>
+              <span className="block text-[10px] uppercase font-bold text-brand-gold-dark tracking-wider mt-2">Selected Layer Details</span>
+              <h3 className="text-xl font-bold text-brand-navy mt-1">{activeLayer.name}</h3>
+              <p className="text-xs text-slate-500 mt-1 italic">{activeLayer.subtitle}</p>
             </div>
 
-            <div className="h-px bg-slate-800/60" />
+            <div className="h-px bg-slate-200" />
 
             <div className="space-y-4">
               <div>
-                <h4 className="text-xs uppercase tracking-wider text-brand-gold font-semibold mb-2">Technical Description</h4>
-                <p className="text-slate-300 text-sm font-light leading-relaxed">{activeLayer.details}</p>
+                <h4 className="text-xs uppercase tracking-wider text-brand-gold-dark font-extrabold mb-2">Technical Description</h4>
+                <p className="text-slate-650 text-xs font-light leading-relaxed">{activeLayer.details}</p>
               </div>
 
               <div>
-                <h4 className="text-xs uppercase tracking-wider text-brand-gold font-semibold mb-2">Key Framework Technologies</h4>
-                <ul className="grid grid-cols-2 gap-2 text-xs text-slate-300">
+                <h4 className="text-xs uppercase tracking-wider text-brand-gold-dark font-extrabold mb-2">Key Framework Technologies</h4>
+                <ul className="grid grid-cols-2 gap-2 text-xs text-slate-600">
                   {activeLayer.items.map((item, idx) => (
                     <li key={idx} className="flex items-center gap-1.5 font-light">
                       <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
@@ -159,7 +155,7 @@ export default function Architecture() {
             </div>
           </div>
 
-          <div className="mt-8 pt-4 border-t border-slate-800/60 text-[10px] text-slate-400 text-right">
+          <div className="mt-8 pt-4 border-t border-slate-200 text-[10px] text-slate-500 text-right">
             Click another layer to explore architecture
           </div>
         </div>
@@ -168,19 +164,19 @@ export default function Architecture() {
       {/* Grid of Design Rules */}
       <div className="space-y-6">
         <div>
-          <h3 className="text-xl font-bold text-white border-b border-slate-800 pb-2">Five System Design Rules</h3>
-          <p className="text-sm text-slate-400 mt-1">Core governance principles baked directly into the platform code.</p>
+          <h3 className="text-xl font-bold text-brand-navy border-b border-slate-250 pb-2 uppercase tracking-wide">Five System Design Rules</h3>
+          <p className="text-xs text-slate-500 mt-1">Core governance principles baked directly into the platform code.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {designRules.map((rule, idx) => (
-            <div key={idx} className="rounded-xl border border-slate-800 bg-brand-slate/20 p-5 space-y-2 hover:border-brand-gold/30 transition-all gold-border-glow">
+            <div key={idx} className="rounded-xl border border-slate-200 bg-white p-5 space-y-2 hover:border-brand-gold shadow-xs transition-all">
               <div className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-gold/20 text-brand-gold-light text-xs font-bold">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-gold/15 text-brand-navy-dark text-xs font-extrabold">
                   {idx + 1}
                 </span>
-                <h4 className="text-xs uppercase tracking-wider text-white font-bold leading-tight">{rule.title}</h4>
+                <h4 className="text-xs uppercase tracking-wider text-brand-navy font-bold leading-tight">{rule.title}</h4>
               </div>
-              <p className="text-xs text-slate-400 font-light leading-relaxed">{rule.desc}</p>
+              <p className="text-xs text-slate-550 font-light leading-relaxed">{rule.desc}</p>
             </div>
           ))}
         </div>
@@ -189,17 +185,17 @@ export default function Architecture() {
       {/* Document & Data Hub Component Grid */}
       <div className="space-y-6">
         <div>
-          <h3 className="text-xl font-bold text-white border-b border-slate-800 pb-2">Document & Data Hub Key Components</h3>
-          <p className="text-sm text-slate-400 mt-1">Functional engines driving the ingestion, indexing, and compliance storage.</p>
+          <h3 className="text-xl font-bold text-brand-navy border-b border-slate-250 pb-2 uppercase tracking-wide">Document & Data Hub Key Components</h3>
+          <p className="text-xs text-slate-500 mt-1">Functional engines driving the ingestion, indexing, and compliance storage.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {components.map((comp, idx) => (
-            <div key={idx} className="rounded-xl border border-slate-800 bg-brand-slate/30 p-5 flex items-start gap-4 hover:border-brand-gold/20 transition-all">
-              <span className="text-3xl bg-brand-navy-dark border border-brand-gold/10 p-2.5 rounded-lg">{comp.icon}</span>
+            <div key={idx} className="rounded-xl border border-slate-200 bg-white p-5 flex items-start gap-4 shadow-xs">
+              <span className="text-3xl bg-slate-50 border border-slate-200 p-2.5 rounded-lg">{comp.icon}</span>
               <div className="space-y-1">
-                <h4 className="font-bold text-white text-sm">{comp.name}</h4>
-                <p className="text-xs text-slate-300 font-light leading-relaxed">{comp.desc}</p>
-                <span className="inline-block text-[10px] text-brand-gold-light font-medium bg-brand-gold/5 px-2 py-0.5 rounded border border-brand-gold/10">
+                <h4 className="font-bold text-brand-navy text-sm">{comp.name}</h4>
+                <p className="text-xs text-slate-650 font-light leading-relaxed">{comp.desc}</p>
+                <span className="inline-block text-[10px] text-brand-gold-dark font-semibold bg-brand-gold-light/40 px-2 py-0.5 rounded border border-brand-gold/20">
                   {comp.notes}
                 </span>
               </div>

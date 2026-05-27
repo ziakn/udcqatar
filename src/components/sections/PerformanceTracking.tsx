@@ -32,52 +32,52 @@ export default function PerformanceTracking() {
     <div className="space-y-12">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-white">Employee Performance & AI ROI Metrics</h2>
-        <p className="text-sm text-slate-400">Measuring how AI saves time at team levels while maintaining strict Qatar PDPL privacy controls.</p>
+        <h2 className="text-xl font-bold text-brand-navy uppercase tracking-wide">Employee Performance & AI ROI Metrics</h2>
+        <p className="text-xs text-slate-500 mt-1">Measuring how AI saves time at team levels while maintaining strict Qatar PDPL privacy controls.</p>
       </div>
 
       {/* Privacy Flow Visualizer */}
-      <div className="rounded-2xl border border-slate-800 bg-brand-slate/20 p-6 space-y-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-6 shadow-xs">
         <div>
-          <h3 className="text-lg font-bold text-white flex items-center gap-2">
-            <svg className="h-5 w-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <h3 className="text-base font-bold text-brand-navy flex items-center gap-2">
+            <svg className="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
             PDPL Non-Negotiable Privacy Filter Flow
           </h3>
-          <p className="text-xs text-slate-400 mt-1">Staff logs their work normally. Names and identifiers are stripped instantly before any analytics are stored.</p>
+          <p className="text-xs text-slate-500 mt-1">Staff logs their work normally. Names and identifiers are stripped instantly before any analytics are stored.</p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-5 text-center">
-          <div className="rounded-xl border border-slate-800 bg-brand-slate/40 p-4 space-y-1">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
             <span className="text-2xl">📋</span>
-            <h4 className="font-bold text-white text-xs">01. Staff Logs</h4>
-            <p className="text-[10px] text-slate-400 leading-tight">Staff submit timesheets & ticket logs.</p>
+            <h4 className="font-bold text-brand-navy text-xs">01. Staff Logs</h4>
+            <p className="text-[10px] text-slate-500 leading-tight font-light">Staff submit timesheets & ticket logs.</p>
           </div>
 
-          <div className="flex items-center justify-center text-slate-600 font-bold">➔</div>
+          <div className="flex items-center justify-center text-slate-400 font-bold">➔</div>
 
-          <div className="rounded-xl border border-brand-gold/30 bg-brand-gold/5 p-4 space-y-1 relative">
+          <div className="rounded-xl border border-brand-gold/30 bg-brand-gold-light/25 p-4 space-y-1 relative">
             <div className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-brand-gold px-1.5 py-0.5 text-[8px] font-extrabold uppercase text-brand-navy-dark">AI engine</div>
             <span className="text-2xl">🏷️</span>
-            <h4 className="font-bold text-white text-xs">02. Task Classifier</h4>
-            <p className="text-[10px] text-slate-400 leading-tight">AI auto-categorizes tasks (e.g. "writing report").</p>
+            <h4 className="font-bold text-brand-navy text-xs">02. Task Classifier</h4>
+            <p className="text-[10px] text-slate-550 leading-tight font-light">AI auto-categorizes tasks (e.g. "writing report").</p>
           </div>
 
-          <div className="flex items-center justify-center text-slate-600 font-bold">➔</div>
+          <div className="flex items-center justify-center text-slate-400 font-bold">➔</div>
 
-          <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-4 space-y-1 relative">
+          <div className="rounded-xl border border-red-200 bg-red-50/50 p-4 space-y-1 relative">
             <div className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-red-500 px-1.5 py-0.5 text-[8px] font-extrabold uppercase text-white">Anonymizer</div>
             <span className="text-2xl">🛡️</span>
-            <h4 className="font-bold text-white text-xs">03. Privacy Filter</h4>
-            <p className="text-[10px] text-slate-400 leading-tight">Deletes individual names, IDs & sensitive emails.</p>
+            <h4 className="font-bold text-red-700 text-xs">03. Privacy Filter</h4>
+            <p className="text-[10px] text-slate-550 leading-tight font-light font-light">Deletes individual names, IDs & sensitive emails.</p>
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-850 bg-slate-900/60 p-4 text-xs text-slate-400 font-light flex items-start gap-2.5">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs text-slate-650 font-light flex items-start gap-2.5">
           <span className="text-base">🔒</span>
           <div>
-            <strong className="text-slate-200">Strict Rules:</strong> No keystroke logging. No screen recording. No individual performance leaderboards. Dashboards show department levels only (e.g. Procurement Team), answering board questions like "Where are bottlenecks?" and "Which AI tool saves the most time?"
+            <strong className="text-brand-navy font-semibold">Strict Rules:</strong> No keystroke logging. No screen recording. No individual performance leaderboards. Dashboards show department levels only (e.g. Procurement Team), answering board questions like "Where are bottlenecks?" and "Which AI tool saves the most time?"
           </div>
         </div>
       </div>
@@ -86,15 +86,15 @@ export default function PerformanceTracking() {
       <div className="grid gap-8 lg:grid-cols-5">
         
         {/* Interactive Sliders (Left 3 cols) */}
-        <div className="lg:col-span-3 rounded-2xl border border-brand-gold/25 bg-brand-slate/40 p-6 md:p-8 space-y-6">
-          <h3 className="text-lg font-bold text-white border-b border-slate-800 pb-2">Board ROI Estimation Simulator</h3>
+        <div className="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-6 md:p-8 space-y-6 shadow-xs">
+          <h3 className="text-base font-bold text-brand-navy border-b border-slate-250 pb-2 uppercase tracking-wide">Board ROI Estimation Simulator</h3>
           
           <div className="space-y-5">
             {/* Slider 1: Employees */}
             <div className="space-y-2">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-slate-300">Active Staff in Scope</span>
-                <span className="text-brand-gold-light">{employeeCount} employees</span>
+                <span className="text-slate-600">Active Staff in Scope</span>
+                <span className="text-brand-gold-dark">{employeeCount} employees</span>
               </div>
               <input
                 type="range"
@@ -103,9 +103,9 @@ export default function PerformanceTracking() {
                 step="25"
                 value={employeeCount}
                 onChange={(e) => setEmployeeCount(Number(e.target.value))}
-                className="w-full h-1.5 rounded-lg bg-brand-navy-dark appearance-none cursor-pointer accent-brand-gold"
+                className="w-full h-1.5 rounded-lg bg-slate-200 appearance-none cursor-pointer accent-brand-gold"
               />
-              <div className="flex justify-between text-[10px] text-slate-500 font-light">
+              <div className="flex justify-between text-[10px] text-slate-400 font-light">
                 <span>50 staff</span>
                 <span>1,000 staff</span>
               </div>
@@ -114,8 +114,8 @@ export default function PerformanceTracking() {
             {/* Slider 2: Monthly Salary */}
             <div className="space-y-2">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-slate-300">Average Monthly Salary</span>
-                <span className="text-brand-gold-light">QAR {avgSalary.toLocaleString()}</span>
+                <span className="text-slate-600">Average Monthly Salary</span>
+                <span className="text-brand-gold-dark">QAR {avgSalary.toLocaleString()}</span>
               </div>
               <input
                 type="range"
@@ -124,9 +124,9 @@ export default function PerformanceTracking() {
                 step="1000"
                 value={avgSalary}
                 onChange={(e) => setAvgSalary(Number(e.target.value))}
-                className="w-full h-1.5 rounded-lg bg-brand-navy-dark appearance-none cursor-pointer accent-brand-gold"
+                className="w-full h-1.5 rounded-lg bg-slate-200 appearance-none cursor-pointer accent-brand-gold"
               />
-              <div className="flex justify-between text-[10px] text-slate-500 font-light">
+              <div className="flex justify-between text-[10px] text-slate-400 font-light">
                 <span>QAR 8,000</span>
                 <span>QAR 40,000</span>
               </div>
@@ -135,8 +135,8 @@ export default function PerformanceTracking() {
             {/* Slider 3: Routine Task Percentage */}
             <div className="space-y-2">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-slate-300">Time Spent on Routine / Document Tasks</span>
-                <span className="text-brand-gold-light">{routinePercentage}% of workday</span>
+                <span className="text-slate-600">Time Spent on Routine / Document Tasks</span>
+                <span className="text-brand-gold-dark">{routinePercentage}% of workday</span>
               </div>
               <input
                 type="range"
@@ -145,9 +145,9 @@ export default function PerformanceTracking() {
                 step="5"
                 value={routinePercentage}
                 onChange={(e) => setRoutinePercentage(Number(e.target.value))}
-                className="w-full h-1.5 rounded-lg bg-brand-navy-dark appearance-none cursor-pointer accent-brand-gold"
+                className="w-full h-1.5 rounded-lg bg-slate-200 appearance-none cursor-pointer accent-brand-gold"
               />
-              <div className="flex justify-between text-[10px] text-slate-500 font-light">
+              <div className="flex justify-between text-[10px] text-slate-400 font-light">
                 <span>15% (Low)</span>
                 <span>75% (High)</span>
               </div>
@@ -156,8 +156,8 @@ export default function PerformanceTracking() {
             {/* Slider 4: Time saved */}
             <div className="space-y-2">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-slate-300">Expected AI Time Savings on Routine Tasks</span>
-                <span className="text-brand-gold-light">{aiSavings}% saved</span>
+                <span className="text-slate-600">Expected AI Time Savings on Routine Tasks</span>
+                <span className="text-brand-gold-dark">{aiSavings}% saved</span>
               </div>
               <input
                 type="range"
@@ -166,9 +166,9 @@ export default function PerformanceTracking() {
                 step="5"
                 value={aiSavings}
                 onChange={(e) => setAiSavings(Number(e.target.value))}
-                className="w-full h-1.5 rounded-lg bg-brand-navy-dark appearance-none cursor-pointer accent-brand-gold"
+                className="w-full h-1.5 rounded-lg bg-slate-200 appearance-none cursor-pointer accent-brand-gold"
               />
-              <div className="flex justify-between text-[10px] text-slate-500 font-light">
+              <div className="flex justify-between text-[10px] text-slate-400 font-light">
                 <span>30% savings</span>
                 <span>85% savings</span>
               </div>
@@ -177,21 +177,21 @@ export default function PerformanceTracking() {
         </div>
 
         {/* Results Card (Right 2 cols) */}
-        <div className="lg:col-span-2 rounded-2xl border border-brand-gold/30 bg-gradient-to-br from-brand-slate to-brand-navy-dark p-6 flex flex-col justify-between gold-pulse-glow">
+        <div className="lg:col-span-2 rounded-2xl border border-brand-navy-dark bg-gradient-to-br from-brand-navy to-brand-navy-dark p-6 flex flex-col justify-between shadow-md">
           <div className="space-y-6">
             <div>
-              <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-400">
+              <span className="rounded bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300">
                 Projected Savings Output
               </span>
               <h3 className="text-xl font-bold text-white mt-2">Annual Program Return</h3>
-              <p className="text-xs text-slate-400 font-light mt-0.5">Based on simulated inputs</p>
+              <p className="text-xs text-slate-300 font-light mt-0.5">Based on simulated inputs</p>
             </div>
 
-            <div className="h-px bg-slate-800" />
+            <div className="h-px bg-brand-navy/60" />
 
             <div className="space-y-5">
               <div className="space-y-1">
-                <span className="text-xs text-slate-400">Total Hours Reclaimed / Month</span>
+                <span className="text-xs text-slate-300">Total Hours Reclaimed / Month</span>
                 <p className="text-2xl font-bold text-white">
                   {(monthlySavedHoursPerEmployee * employeeCount).toLocaleString(undefined, { maximumFractionDigits: 0 })} hrs
                   <span className="text-xs text-slate-400 font-light block mt-0.5">
@@ -201,7 +201,7 @@ export default function PerformanceTracking() {
               </div>
 
               <div className="space-y-1">
-                <span className="text-xs text-slate-400">Estimated Annual ROI Value</span>
+                <span className="text-xs text-slate-300">Estimated Annual ROI Value</span>
                 <p className="text-3xl font-extrabold text-brand-gold-light tracking-tight">
                   QAR {totalAnnualSavings.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                   <span className="text-xs text-slate-400 font-light block mt-0.5">
@@ -212,12 +212,12 @@ export default function PerformanceTracking() {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-slate-800 pt-4 space-y-2">
-            <div className="flex justify-between text-[10px] text-slate-400">
+          <div className="mt-8 border-t border-brand-navy/60 pt-4 space-y-2">
+            <div className="flex justify-between text-[10px] text-slate-300">
               <span>Program Break-even Estimate:</span>
-              <span className="text-brand-gold font-bold">12–18 Months</span>
+              <span className="text-brand-gold-light font-bold">12–18 Months</span>
             </div>
-            <p className="text-[9px] text-slate-500 font-light leading-snug">
+            <p className="text-[9px] text-slate-400 font-light leading-snug">
               *Savings values are based on wage-equivalent reclaimed capacity. Net profitability increases as routine operations scale.
             </p>
           </div>
@@ -227,15 +227,15 @@ export default function PerformanceTracking() {
       {/* Task Comparison Chart */}
       <div className="space-y-6">
         <div>
-          <h3 className="text-xl font-bold text-white border-b border-slate-800 pb-2">Reclaimed Task Duration Details</h3>
-          <p className="text-sm text-slate-400 mt-1">Expected time benchmarks comparing manual workflows vs AI assistant speeds.</p>
+          <h3 className="text-xl font-bold text-brand-navy border-b border-slate-250 pb-2 uppercase tracking-wide">Reclaimed Task Duration Details</h3>
+          <p className="text-xs text-slate-500 mt-1">Expected time benchmarks comparing manual workflows vs AI assistant speeds.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           {tasks.map((task, idx) => (
-            <div key={idx} className="rounded-xl border border-slate-800 bg-brand-slate/10 p-5 space-y-3 hover:border-brand-gold/15 transition-all">
+            <div key={idx} className="rounded-xl border border-slate-200 bg-white p-5 space-y-3 shadow-xs hover:border-brand-gold transition-all">
               <div className="flex justify-between items-start">
-                <h4 className="text-xs font-semibold text-white max-w-[70%]">{task.name}</h4>
-                <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                <h4 className="text-xs font-bold text-brand-navy max-w-[70%]">{task.name}</h4>
+                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                   {task.saved} Saved
                 </span>
               </div>
@@ -244,22 +244,22 @@ export default function PerformanceTracking() {
               <div className="space-y-2 pt-1 text-[10px]">
                 {/* Before bar */}
                 <div className="space-y-0.5">
-                  <div className="flex justify-between text-slate-400">
+                  <div className="flex justify-between text-slate-500">
                     <span>Before AI (Manual)</span>
                     <span>{task.before} {task.unit}</span>
                   </div>
-                  <div className="h-2 w-full bg-slate-900 rounded overflow-hidden">
-                    <div className="h-full bg-red-500/60 rounded" style={{ width: "100%" }} />
+                  <div className="h-2 w-full bg-slate-100 rounded overflow-hidden">
+                    <div className="h-full bg-red-400/80 rounded" style={{ width: "100%" }} />
                   </div>
                 </div>
 
                 {/* After bar */}
                 <div className="space-y-0.5">
-                  <div className="flex justify-between text-brand-gold-light">
+                  <div className="flex justify-between text-brand-gold-dark font-semibold">
                     <span>With AI Assistant</span>
                     <span>{task.after} {task.unit}</span>
                   </div>
-                  <div className="h-2 w-full bg-slate-900 rounded overflow-hidden">
+                  <div className="h-2 w-full bg-slate-100 rounded overflow-hidden">
                     <div className="h-full bg-brand-gold rounded" style={{ width: `${(task.after / task.before) * 100}%` }} />
                   </div>
                 </div>

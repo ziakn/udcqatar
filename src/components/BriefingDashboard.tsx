@@ -80,10 +80,10 @@ export default function BriefingDashboard() {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-brand-navy-dark text-slate-100 font-sans">
+    <div className="flex h-screen w-screen overflow-hidden bg-background text-brand-navy font-sans">
       
       {/* Sidebar Navigation */}
-      <aside className="hidden md:flex flex-col w-[280px] shrink-0 border-r border-brand-gold/15 bg-brand-navy p-5 justify-between relative z-20">
+      <aside className="hidden md:flex flex-col w-[280px] shrink-0 border-r border-slate-200 bg-brand-navy p-5 justify-between relative z-20">
         <div className="space-y-6">
           {/* Logo Brand area */}
           <div className="space-y-1 pl-2">
@@ -94,7 +94,7 @@ export default function BriefingDashboard() {
             <p className="text-[10px] text-brand-gold uppercase font-bold tracking-widest leading-none">Office of the CEO Portal</p>
           </div>
 
-          <div className="h-px bg-gradient-to-r from-brand-gold/20 to-transparent" />
+          <div className="h-px bg-gradient-to-r from-brand-gold/30 to-transparent" />
 
           {/* Navigation Links */}
           <nav className="space-y-1">
@@ -106,8 +106,8 @@ export default function BriefingDashboard() {
                   onClick={() => setActiveTab(item.id)}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                     isActive
-                      ? "bg-brand-slate text-brand-gold-light border-l-2 border-brand-gold shadow"
-                      : "text-slate-400 hover:text-slate-200 hover:bg-brand-slate/15"
+                      ? "bg-brand-gold text-brand-navy-dark border-l-2 border-brand-gold-dark shadow"
+                      : "text-slate-400 hover:text-slate-200 hover:bg-white/5"
                   }`}
                 >
                   <span className="text-sm">{item.icon}</span>
@@ -120,13 +120,13 @@ export default function BriefingDashboard() {
 
         {/* View Mode & Footer */}
         <div className="space-y-4">
-          <div className="rounded-lg bg-brand-slate/30 border border-slate-800 p-2 text-center flex">
+          <div className="rounded-lg bg-brand-navy-dark/40 border border-brand-navy/40 p-2 text-center flex">
             <button
               onClick={() => setViewMode("dashboard")}
               className={`flex-1 text-[10px] font-bold uppercase py-1.5 rounded transition-all cursor-pointer ${
                 viewMode === "dashboard"
                   ? "bg-brand-gold text-brand-navy-dark shadow"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-450 hover:text-white"
               }`}
             >
               Portal View
@@ -136,7 +136,7 @@ export default function BriefingDashboard() {
               className={`flex-1 text-[10px] font-bold uppercase py-1.5 rounded transition-all cursor-pointer ${
                 viewMode === "presentation"
                   ? "bg-brand-gold text-brand-navy-dark shadow"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-450 hover:text-white"
               }`}
             >
               Slide Deck
@@ -153,34 +153,34 @@ export default function BriefingDashboard() {
       <div className="flex-1 flex flex-col min-w-0 h-full relative z-10 overflow-hidden">
         
         {/* Top Header Bar */}
-        <header className="border-b border-brand-gold/15 bg-brand-navy/60 backdrop-blur-md px-6 py-4 flex items-center justify-between shrink-0">
+        <header className="border-b border-slate-200 bg-white px-6 py-4 flex items-center justify-between shrink-0 shadow-xs">
           <div className="flex items-center gap-3">
             {/* Mobile Menu indicator (renders on smaller screens) */}
             <span className="text-xl md:hidden">🏛️</span>
             <div>
               <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Strategic AI Roadmap</span>
-              <h2 className="text-sm font-bold text-white leading-tight">AI Automation & Document Hub</h2>
+              <h2 className="text-sm font-bold text-brand-navy leading-tight">AI Automation & Document Hub</h2>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-[10px] font-semibold text-slate-300">
-            <span className="hidden lg:inline bg-brand-gold/10 border border-brand-gold/20 px-2 py-0.5 rounded text-brand-gold-light uppercase tracking-wider">
+          <div className="flex items-center gap-3 text-[10px] font-semibold">
+            <span className="hidden lg:inline bg-brand-gold-light/60 border border-brand-gold/20 px-2 py-0.5 rounded text-brand-gold-dark uppercase tracking-wider">
               24m Horizon · 7 Phases
             </span>
-            <span className="hidden sm:inline bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded text-slate-400 uppercase tracking-wider">
+            <span className="hidden sm:inline bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded text-slate-600 uppercase tracking-wider">
               May 2026
             </span>
-            <span className="bg-red-500/10 border border-red-500/20 px-2.5 py-0.5 rounded text-red-400 uppercase tracking-wider">
+            <span className="bg-red-50 border border-red-100 px-2.5 py-0.5 rounded text-red-600 uppercase tracking-wider font-extrabold">
               Confidential
             </span>
           </div>
         </header>
 
         {/* Content Wrapper */}
-        <main className="flex-1 overflow-y-auto p-6 md:p-8 bg-brand-navy-dark relative scrollbar-thin">
+        <main className="flex-1 overflow-y-auto p-6 md:p-8 bg-background relative scrollbar-thin">
           
           {/* Mobile navigation quick slider */}
-          <div className="md:hidden flex overflow-x-auto gap-2 pb-4 mb-4 border-b border-slate-800 scrollbar-none">
+          <div className="md:hidden flex overflow-x-auto gap-2 pb-4 mb-4 border-b border-slate-200 scrollbar-none">
             {menuItems.map((item) => (
               <button
                 key={item.id}
@@ -188,7 +188,7 @@ export default function BriefingDashboard() {
                 className={`rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-all ${
                   activeTab === item.id
                     ? "bg-brand-gold text-brand-navy-dark"
-                    : "bg-brand-slate/40 text-slate-400 border border-slate-800"
+                    : "bg-white text-slate-600 border border-slate-200"
                 }`}
               >
                 {item.icon} {item.shortLabel}
@@ -206,11 +206,11 @@ export default function BriefingDashboard() {
               </div>
 
               {/* Slide Nav Footer controls */}
-              <div className="border-t border-slate-850 pt-4 flex items-center justify-between mt-8">
+              <div className="border-t border-slate-200 pt-4 flex items-center justify-between mt-8">
                 <button
                   onClick={() => setActiveTab((prev) => Math.max(0, prev - 1))}
                   disabled={activeTab === 0}
-                  className="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-brand-slate/20 hover:bg-brand-slate/40 text-xs font-semibold px-4 py-2 text-slate-300 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-all"
+                  className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold px-4 py-2 text-slate-700 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-all"
                 >
                   ◀ Previous
                 </button>
@@ -222,7 +222,7 @@ export default function BriefingDashboard() {
                       key={item.id}
                       onClick={() => setActiveTab(item.id)}
                       className={`h-2 w-2 rounded-full transition-all cursor-pointer ${
-                        activeTab === item.id ? "bg-brand-gold w-4" : "bg-slate-700 hover:bg-slate-500"
+                        activeTab === item.id ? "bg-brand-gold w-4" : "bg-slate-300 hover:bg-slate-400"
                       }`}
                     />
                   ))}
@@ -234,14 +234,14 @@ export default function BriefingDashboard() {
                       setViewMode("dashboard");
                       setActiveTab(0);
                     }}
-                    className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-brand-gold-dark to-brand-gold text-xs font-bold px-4 py-2 text-brand-navy-dark cursor-pointer transition-all"
+                    className="flex items-center gap-1.5 rounded-lg bg-brand-navy text-xs font-bold px-4 py-2 text-white hover:bg-brand-navy-dark cursor-pointer transition-all shadow"
                   >
                     Finish Deck 🏁
                   </button>
                 ) : (
                   <button
                     onClick={() => setActiveTab((prev) => Math.min(menuItems.length - 1, prev + 1))}
-                    className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-brand-gold-dark to-brand-gold text-xs font-bold px-4 py-2 text-brand-navy-dark cursor-pointer transition-all"
+                    className="flex items-center gap-1.5 rounded-lg bg-brand-gold text-xs font-bold px-4 py-2 text-brand-navy-dark hover:bg-brand-gold-dark cursor-pointer transition-all shadow"
                   >
                     Next Slide ▶
                   </button>

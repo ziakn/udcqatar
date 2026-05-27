@@ -193,14 +193,14 @@ export default function ChatPlayground() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-white">Interactive AI Chat Playground</h2>
-        <p className="text-sm text-slate-400">Try out the 4 sample RAG chatbots. Experience the strict source citation guidelines firsthand.</p>
+        <h2 className="text-2xl font-bold text-brand-navy">Interactive AI Chat Playground</h2>
+        <p className="text-sm text-slate-500">Try out the 4 sample RAG chatbots. Experience the strict source citation guidelines firsthand.</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-4 h-[600px]">
         {/* Agent Switcher Sidebar */}
-        <div className="lg:col-span-1 flex flex-col gap-2 bg-brand-slate/15 border border-slate-800 rounded-xl p-3 h-full overflow-y-auto">
-          <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider mb-2 pl-1">Target AI Agents</span>
+        <div className="lg:col-span-1 flex flex-col gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3 h-full overflow-y-auto">
+          <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-2 pl-1">Target AI Agents</span>
           {agents.map((agent) => {
             const isSelected = activeAgentId === agent.id;
             return (
@@ -209,15 +209,15 @@ export default function ChatPlayground() {
                 onClick={() => setActiveAgentId(agent.id)}
                 className={`w-full text-left p-3 rounded-lg border transition-all text-xs cursor-pointer ${
                   isSelected
-                    ? "bg-brand-slate border-brand-gold text-white"
-                    : "bg-transparent border-transparent text-slate-400 hover:bg-brand-slate/20 hover:text-slate-200"
+                    ? "bg-white border-brand-gold text-brand-navy shadow-sm"
+                    : "bg-transparent border-transparent text-slate-500 hover:bg-slate-100 hover:text-brand-navy"
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <span className="text-xl">{agent.avatar}</span>
                   <div className="truncate">
-                    <div className="font-semibold text-white">{agent.name}</div>
-                    <div className="text-[9px] text-slate-400 truncate mt-0.5">{agent.subtitle}</div>
+                    <div className="font-bold text-brand-navy">{agent.name}</div>
+                    <div className="text-[9px] text-slate-500 truncate mt-0.5">{agent.subtitle}</div>
                   </div>
                 </div>
               </button>
@@ -226,20 +226,20 @@ export default function ChatPlayground() {
         </div>
 
         {/* Chat Window Interface */}
-        <div className="lg:col-span-3 border border-slate-800 bg-brand-navy-dark/90 rounded-xl flex flex-col h-full relative overflow-hidden">
+        <div className="lg:col-span-3 border border-slate-200 bg-white rounded-xl flex flex-col h-full relative overflow-hidden shadow-sm">
           
           {/* Chat Window Header */}
-          <div className="border-b border-slate-850 bg-slate-900/60 p-4 flex justify-between items-center">
+          <div className="border-b border-slate-150 bg-slate-50 p-4 flex justify-between items-center">
             <div className="flex items-center gap-2.5">
               <span className="text-2xl">{currentAgent.avatar}</span>
               <div>
-                <h3 className="text-sm font-bold text-white leading-tight">{currentAgent.name}</h3>
-                <span className="text-[9px] uppercase tracking-wider text-brand-gold-light font-bold">RAG Enabled Engine</span>
+                <h3 className="text-sm font-bold text-brand-navy leading-tight">{currentAgent.name}</h3>
+                <span className="text-[9px] uppercase tracking-wider text-brand-gold font-bold">RAG Enabled Engine</span>
               </div>
             </div>
             <button
               onClick={handleResetChat}
-              className="text-xs text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded border border-slate-750 transition-all cursor-pointer"
+              className="text-xs text-slate-650 hover:text-brand-navy bg-white hover:bg-slate-100 px-2.5 py-1 rounded border border-slate-200 transition-all cursor-pointer shadow-sm"
             >
               Reset Chat
             </button>
@@ -251,7 +251,7 @@ export default function ChatPlayground() {
               if (msg.sender === "system") {
                 return (
                   <div key={idx} className="flex justify-center">
-                    <span className="rounded bg-slate-950 border border-slate-800 px-3 py-1 text-[9px] font-mono text-slate-400 uppercase tracking-wider text-center">
+                    <span className="rounded bg-slate-100 border border-slate-200 px-3 py-1 text-[9px] font-mono text-slate-500 uppercase tracking-wider text-center">
                       ⚙️ {msg.text}
                     </span>
                   </div>
@@ -263,20 +263,20 @@ export default function ChatPlayground() {
                 <div key={idx} className={`flex ${isAI ? "justify-start" : "justify-end"}`}>
                   <div className={`max-w-[80%] rounded-xl px-4 py-3 text-xs space-y-2 leading-relaxed ${
                     isAI 
-                      ? "bg-brand-slate/40 text-slate-200 border border-slate-800/80 rounded-tl-none" 
-                      : "bg-brand-gold/15 text-brand-gold-light border border-brand-gold/30 rounded-tr-none"
+                      ? "bg-slate-50 text-slate-700 border border-slate-200 rounded-tl-none" 
+                      : "bg-brand-gold-light/60 text-brand-navy border border-brand-gold/30 rounded-tr-none"
                   }`}>
                     {/* Message Text */}
                     <p className="whitespace-pre-line">{msg.text}</p>
                     
                     {/* Citations Footer */}
                     {isAI && msg.citation && (
-                      <div className="border-t border-slate-800/80 pt-1.5 mt-2 flex items-start gap-1 text-[10px] text-brand-gold-light italic leading-normal">
+                      <div className="border-t border-slate-200 pt-1.5 mt-2 flex items-start gap-1 text-[10px] text-brand-gold-dark italic leading-normal font-medium">
                         <span className="text-xs font-semibold not-italic">📖</span>
                         <span>{msg.citation}</span>
                       </div>
                     )}
-                    <span className="block text-[8px] text-slate-500 text-right mt-1">{msg.timestamp}</span>
+                    <span className="block text-[8px] text-slate-400 text-right mt-1">{msg.timestamp}</span>
                   </div>
                 </div>
               );
@@ -284,7 +284,7 @@ export default function ChatPlayground() {
 
             {isTyping && (
               <div className="flex justify-start">
-                <div className="rounded-xl px-4 py-3 bg-brand-slate/20 border border-slate-850 rounded-tl-none flex items-center gap-1.5">
+                <div className="rounded-xl px-4 py-3 bg-slate-50 border border-slate-200 rounded-tl-none flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-gold animate-bounce" style={{ animationDelay: "0ms" }} />
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-gold animate-bounce" style={{ animationDelay: "150ms" }} />
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-gold animate-bounce" style={{ animationDelay: "300ms" }} />
@@ -295,15 +295,15 @@ export default function ChatPlayground() {
           </div>
 
           {/* Quick Prompts Helper */}
-          <div className="p-3 border-t border-slate-850/80 bg-slate-900/20 space-y-1.5 z-10">
-            <span className="text-[9px] uppercase font-bold text-slate-500 tracking-wider">Template Board Inquiries</span>
+          <div className="p-3 border-t border-slate-200 bg-slate-50 space-y-1.5 z-10">
+            <span className="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Template Board Inquiries</span>
             <div className="flex flex-wrap gap-2">
               {currentAgent.prompts.map((prompt, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleSend(prompt)}
                   disabled={isTyping}
-                  className="rounded-full bg-brand-slate border border-slate-800/90 text-slate-300 hover:text-white hover:border-brand-gold/40 px-3 py-1.5 text-[10px] text-left transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="rounded-full bg-white border border-slate-200 text-slate-600 hover:text-brand-navy hover:border-brand-gold/50 px-3 py-1.5 text-[10px] text-left transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                 >
                   {prompt}
                 </button>
@@ -312,7 +312,7 @@ export default function ChatPlayground() {
           </div>
 
           {/* Custom Input Bar */}
-          <div className="p-3 border-t border-slate-850/80 bg-slate-900/60 flex gap-2">
+          <div className="p-3 border-t border-slate-200 bg-slate-50 flex gap-2">
             <input
               type="text"
               placeholder={`Ask the ${currentAgent.name}...`}
@@ -322,17 +322,16 @@ export default function ChatPlayground() {
                 if (e.key === "Enter" && !isTyping) handleSend(customInput);
               }}
               disabled={isTyping}
-              className="flex-1 rounded-lg border border-slate-800 bg-brand-navy-dark px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-gold transition-colors disabled:opacity-50"
+              className="flex-1 rounded-lg border border-slate-205 bg-white px-4 py-2.5 text-xs text-brand-navy placeholder-slate-400 focus:outline-none focus:border-brand-gold transition-colors disabled:opacity-50"
             />
             <button
               onClick={() => handleSend(customInput)}
               disabled={isTyping || !customInput.trim()}
-              className="rounded-lg bg-gradient-to-r from-brand-gold-dark to-brand-gold px-4 py-2.5 font-bold text-xs text-brand-navy-dark shadow-md cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-transform disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed"
+              className="rounded-lg bg-brand-navy px-4 py-2.5 font-bold text-xs text-white shadow-sm cursor-pointer hover:bg-brand-navy-dark active:scale-[0.98] transition-all disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed"
             >
               Send
             </button>
           </div>
-
         </div>
       </div>
     </div>

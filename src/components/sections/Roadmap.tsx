@@ -102,12 +102,12 @@ export default function Roadmap() {
   return (
     <div className="space-y-12">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-800 pb-4 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 md:flex-row md:items-center">
         <div>
-          <h2 className="text-2xl font-bold text-white">Implementation Roadmap & Budgets</h2>
-          <p className="text-sm text-slate-400">7 phased deployments over a 24-month roadmap ensuring incremental value.</p>
+          <h2 className="text-2xl font-bold text-brand-navy">Implementation Roadmap & Budgets</h2>
+          <p className="text-sm text-slate-500">7 phased deployments over a 24-month roadmap ensuring incremental value.</p>
         </div>
-        <div className="rounded border border-brand-gold/25 bg-brand-gold/5 px-3 py-1.5 text-xs text-brand-gold-light font-semibold">
+        <div className="rounded border border-brand-gold bg-brand-gold-light/40 px-3 py-1.5 text-xs text-brand-navy font-semibold">
           Total Investment: QAR 18 – 32 Millions
         </div>
       </div>
@@ -116,13 +116,13 @@ export default function Roadmap() {
       <div className="space-y-6">
         <div className="text-xs uppercase font-bold text-slate-500 tracking-wider">24-Month Project Timeline Gantt Chart</div>
         
-        <div className="rounded-2xl border border-slate-800 bg-brand-navy-dark/95 p-4 md:p-6 overflow-x-auto">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 md:p-6 overflow-x-auto shadow-sm">
           <div className="min-w-[650px] space-y-4">
             {/* Timeline months header */}
-            <div className="grid grid-cols-25 border-b border-slate-800 pb-2 text-[9px] font-bold text-slate-500 uppercase tracking-widest text-center">
-              <div className="col-span-5 text-left pl-2">Program Phase</div>
+            <div className="grid grid-cols-25 border-b border-slate-200 pb-2 text-[9px] font-bold text-slate-400 uppercase tracking-widest text-center">
+              <div className="col-span-5 text-left pl-2 text-slate-500">Program Phase</div>
               {Array.from({ length: 20 }, (_, idx) => (
-                <div key={idx} className="col-span-1 border-l border-slate-800/40">
+                <div key={idx} className="col-span-1 border-l border-slate-200">
                   M{idx + 1}
                 </div>
               ))}
@@ -143,15 +143,15 @@ export default function Roadmap() {
                     {/* Phase Label Button */}
                     <button
                       onClick={() => setSelectedPhaseId(phase.id)}
-                      className={`col-span-5 text-left text-xs font-bold truncate pr-2 focus:outline-none cursor-pointer hover:text-brand-gold ${
-                        isSelected ? "text-brand-gold-light" : "text-slate-400"
+                      className={`col-span-5 text-left text-xs font-bold truncate pr-2 focus:outline-none cursor-pointer hover:text-brand-gold transition-colors ${
+                        isSelected ? "text-brand-navy font-extrabold" : "text-slate-500"
                       }`}
                     >
                       P{phase.id}. {phase.name}
                     </button>
 
                     {/* Gantt Bar */}
-                    <div className="col-span-20 relative h-6 bg-slate-900/30 rounded flex items-center">
+                    <div className="col-span-20 relative h-6 bg-slate-50 rounded flex items-center border border-slate-100">
                       <button
                         onClick={() => setSelectedPhaseId(phase.id)}
                         style={{
@@ -160,8 +160,8 @@ export default function Roadmap() {
                         }}
                         className={`absolute h-4 rounded transition-all duration-300 cursor-pointer ${
                           isSelected
-                            ? "bg-brand-gold border border-brand-gold-light shadow-md shadow-brand-gold/20"
-                            : "bg-brand-slate border border-slate-800 hover:border-slate-700"
+                            ? "bg-brand-gold border border-brand-gold-dark shadow-sm shadow-brand-gold/10"
+                            : "bg-slate-200 border border-slate-350 hover:bg-slate-300"
                         }`}
                       />
                     </div>
@@ -177,32 +177,32 @@ export default function Roadmap() {
       <div className="grid gap-8 lg:grid-cols-5">
         
         {/* Phase Details Card */}
-        <div className="lg:col-span-3 rounded-2xl border border-brand-gold/20 bg-brand-slate/40 p-6 flex flex-col justify-between">
+        <div className="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-sm">
           <div className="space-y-5">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[10px] uppercase font-bold text-brand-gold-light tracking-widest block">Phase Details Lookup</span>
-                <h3 className="text-xl font-bold text-white mt-1">P{currentPhase.id}. {currentPhase.name}</h3>
-                <span className="text-xs text-slate-400 font-light italic mt-0.5">{currentPhase.duration}</span>
+                <span className="text-[10px] uppercase font-bold text-brand-gold tracking-widest block">Phase Details Lookup</span>
+                <h3 className="text-xl font-bold text-brand-navy mt-1">P{currentPhase.id}. {currentPhase.name}</h3>
+                <span className="text-xs text-slate-500 font-light italic mt-0.5">{currentPhase.duration}</span>
               </div>
-              <span className="text-xs bg-slate-900 border border-slate-800 px-3 py-1 rounded-md text-slate-300 font-medium">
+              <span className="text-xs bg-slate-50 border border-slate-200 px-3 py-1 rounded-md text-slate-700 font-medium">
                 {currentPhase.id === 7 ? "Covered in Above" : `Budget: QAR ${currentPhase.budgetMin} – ${currentPhase.budgetMax} M`}
               </span>
             </div>
 
-            <div className="h-px bg-slate-800" />
+            <div className="h-px bg-slate-200" />
 
             <div className="space-y-4 text-sm">
               <div>
-                <h4 className="text-xs font-semibold text-brand-gold uppercase tracking-wider mb-1">Core Work scope</h4>
-                <p className="text-slate-300 text-xs font-light leading-relaxed">{currentPhase.activities}</p>
+                <h4 className="text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Core Work scope</h4>
+                <p className="text-slate-600 text-xs font-light leading-relaxed">{currentPhase.activities}</p>
               </div>
 
               <div>
-                <h4 className="text-xs font-semibold text-brand-gold uppercase tracking-wider mb-1">Core Staff Assignment</h4>
+                <h4 className="text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Core Staff Assignment</h4>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {currentPhase.team.map((member, idx) => (
-                    <span key={idx} className="rounded bg-brand-navy-dark border border-slate-800/80 px-2.5 py-1 text-[10px] text-slate-300 font-medium">
+                    <span key={idx} className="rounded bg-slate-50 border border-slate-200 px-2.5 py-1 text-[10px] text-slate-700 font-medium">
                       👤 {member}
                     </span>
                   ))}
@@ -210,21 +210,23 @@ export default function Roadmap() {
               </div>
 
               <div>
-                <h4 className="text-xs font-semibold text-brand-gold uppercase tracking-wider mb-1">Key Deliverable</h4>
-                <p className="text-emerald-400 text-xs font-semibold">🏁 {currentPhase.deliverable}</p>
+                <h4 className="text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Key Deliverable</h4>
+                <p className="text-teal-700 text-xs font-bold bg-teal-50 border border-teal-200/50 px-2 py-1.5 rounded inline-block">
+                  🏁 {currentPhase.deliverable}
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 border-t border-slate-800/60 pt-4 text-center text-xs text-slate-500 font-light">
+          <div className="mt-8 border-t border-slate-100 pt-4 text-center text-xs text-slate-400 font-light">
             Click another phase label or bar in the timeline to inspect details
           </div>
         </div>
 
         {/* Budget Allocation Chart (Right side) */}
-        <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-brand-slate/20 p-6 flex flex-col justify-between">
+        <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-sm">
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Investment Split Per Phase</h3>
+            <h3 className="text-sm font-bold text-brand-navy uppercase tracking-wider">Investment Split Per Phase</h3>
             
             <div className="space-y-4 pt-2">
               {phases.slice(0, 6).map((phase) => {
@@ -235,18 +237,18 @@ export default function Roadmap() {
                 return (
                   <div key={phase.id} className="space-y-1.5 cursor-pointer" onClick={() => setSelectedPhaseId(phase.id)}>
                     <div className="flex justify-between text-xs font-medium">
-                      <span className={isSelected ? "text-brand-gold-light" : "text-slate-400"}>
+                      <span className={isSelected ? "text-brand-navy font-bold" : "text-slate-500"}>
                         Phase 0{phase.id}
                       </span>
-                      <span className={isSelected ? "text-white" : "text-slate-300"}>
+                      <span className={isSelected ? "text-brand-navy font-bold" : "text-slate-600"}>
                         QAR {phase.budgetMin} – {phase.budgetMax} M
                       </span>
                     </div>
-                    <div className="h-2 w-full bg-slate-900 rounded-full overflow-hidden">
+                    <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
                       <div
                         style={{ width: `${pct}%` }}
                         className={`h-full rounded-full transition-all duration-500 ${
-                          isSelected ? "bg-brand-gold" : "bg-brand-slate/80 border border-slate-800"
+                          isSelected ? "bg-brand-gold" : "bg-slate-300"
                         }`}
                       />
                     </div>
@@ -256,7 +258,7 @@ export default function Roadmap() {
             </div>
           </div>
 
-          <div className="mt-8 pt-4 border-t border-slate-800/40 text-[9px] text-slate-500 font-light leading-snug">
+          <div className="mt-8 pt-4 border-t border-slate-100 text-[9px] text-slate-400 font-light leading-snug">
             *Optimisation & model tuning (Phase 7) is funded inside operational deliverables across earlier sprints.
           </div>
         </div>

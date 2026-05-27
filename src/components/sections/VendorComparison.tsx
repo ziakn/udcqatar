@@ -87,12 +87,12 @@ export default function VendorComparison() {
     <div className="space-y-12">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-white">Vendor & Technology Stack Options</h2>
-        <p className="text-sm text-slate-400">Comparing Azure, Oracle, and Open-Source structures on executive selection criteria.</p>
+        <h2 className="text-2xl font-bold text-brand-navy">Vendor & Technology Stack Options</h2>
+        <p className="text-sm text-slate-500">Comparing Azure, Oracle, and Open-Source structures on executive selection criteria.</p>
       </div>
 
       {/* Vendor Selector Tabs */}
-      <div className="grid grid-cols-3 gap-3 p-1 rounded-xl bg-brand-slate/30 border border-slate-800">
+      <div className="grid grid-cols-3 gap-3 p-1 rounded-xl bg-slate-100 border border-slate-200">
         {vendors.map((v) => {
           const isSelected = selectedVendor === v.id;
           return (
@@ -101,8 +101,8 @@ export default function VendorComparison() {
               onClick={() => setSelectedVendor(v.id)}
               className={`p-4 rounded-lg border transition-all text-center flex flex-col items-center gap-1.5 cursor-pointer focus:outline-none ${
                 isSelected
-                  ? "bg-brand-slate border-brand-gold text-white shadow-lg"
-                  : "bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-800/80"
+                  ? "bg-white border-brand-gold text-brand-navy shadow-sm"
+                  : "bg-transparent border-transparent text-slate-500 hover:text-brand-navy hover:border-slate-200"
               }`}
             >
               <span className="text-2xl">{v.avatar}</span>
@@ -116,9 +116,9 @@ export default function VendorComparison() {
       <div className="grid gap-8 lg:grid-cols-5">
         
         {/* Scorecard Meters (Left 2 cols) */}
-        <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-brand-slate/20 p-6 flex flex-col justify-between">
+        <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-sm">
           <div className="space-y-5">
-            <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Evaluation Scorecard</h3>
+            <h3 className="text-sm font-bold text-brand-navy uppercase tracking-wider">Evaluation Scorecard</h3>
             
             <div className="space-y-4">
               {criteriaLabels.map((item) => {
@@ -127,11 +127,11 @@ export default function VendorComparison() {
                 return (
                   <div key={item.key} className="space-y-1">
                     <div className="flex justify-between text-xs">
-                      <span className="text-slate-400">{item.label}</span>
+                      <span className="text-slate-650 font-medium">{item.label}</span>
                       <span className="text-brand-gold font-bold">{scoreValue} / 5</span>
                     </div>
                     {/* Meter bar */}
-                    <div className="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200/50">
                       <div
                         className="h-full bg-brand-gold rounded-full"
                         style={{ width: `${(scoreValue / 5) * 100}%` }}
@@ -143,55 +143,55 @@ export default function VendorComparison() {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-slate-800/50 pt-4 text-[9px] text-slate-500 font-light leading-snug">
+          <div className="mt-8 border-t border-slate-150 pt-4 text-[9px] text-slate-400 font-light leading-snug">
             *Scores rated on suitability for UDC Qatar's requirements as of May 2026. Microsoft Azure is recommended due to local cloud presence and OpenAI capabilities.
           </div>
         </div>
 
         {/* Selected Vendor Components & Details (Right 3 cols) */}
-        <div className="lg:col-span-3 rounded-2xl border border-brand-gold/20 bg-brand-slate/40 p-6 md:p-8 space-y-6 gold-pulse-glow">
+        <div className="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-6 md:p-8 space-y-6 shadow-sm gold-border-glow">
           <div>
-            <h3 className="text-xl font-bold text-white">{currentVendor.name} Architecture</h3>
-            <p className="text-xs text-slate-400 font-light mt-1 leading-relaxed">{currentVendor.desc}</p>
+            <h3 className="text-xl font-bold text-brand-navy">{currentVendor.name} Architecture</h3>
+            <p className="text-xs text-slate-555 font-light mt-1 leading-relaxed">{currentVendor.desc}</p>
           </div>
 
-          <div className="h-px bg-slate-800" />
+          <div className="h-px bg-slate-200" />
 
           {/* Component Specs */}
           <div className="grid gap-4 sm:grid-cols-2 text-xs">
-            <div className="space-y-1 bg-brand-navy-dark/40 p-3 rounded-lg border border-slate-800">
-              <span className="text-[10px] text-slate-400 uppercase font-semibold">RAG & Search Engine</span>
-              <p className="text-white font-medium">{currentVendor.rag}</p>
+            <div className="space-y-1 bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <span className="text-[10px] text-slate-500 uppercase font-semibold">RAG & Search Engine</span>
+              <p className="text-brand-navy font-bold">{currentVendor.rag}</p>
             </div>
-            <div className="space-y-1 bg-brand-navy-dark/40 p-3 rounded-lg border border-slate-800">
-              <span className="text-[10px] text-slate-400 uppercase font-semibold">Chatbot Framework</span>
-              <p className="text-white font-medium">{currentVendor.chatbot}</p>
+            <div className="space-y-1 bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <span className="text-[10px] text-slate-500 uppercase font-semibold">Chatbot Framework</span>
+              <p className="text-brand-navy font-bold">{currentVendor.chatbot}</p>
             </div>
-            <div className="space-y-1 bg-brand-navy-dark/40 p-3 rounded-lg border border-slate-800">
-              <span className="text-[10px] text-slate-400 uppercase font-semibold">WhatsApp Integration</span>
-              <p className="text-white font-medium">{currentVendor.whatsapp}</p>
+            <div className="space-y-1 bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <span className="text-[10px] text-slate-500 uppercase font-semibold">WhatsApp Integration</span>
+              <p className="text-brand-navy font-bold">{currentVendor.whatsapp}</p>
             </div>
-            <div className="space-y-1 bg-brand-navy-dark/40 p-3 rounded-lg border border-slate-800">
-              <span className="text-[10px] text-slate-400 uppercase font-semibold">BI & Analytics</span>
-              <p className="text-white font-medium">{currentVendor.analytics}</p>
+            <div className="space-y-1 bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <span className="text-[10px] text-slate-500 uppercase font-semibold">BI & Analytics</span>
+              <p className="text-brand-navy font-bold">{currentVendor.analytics}</p>
             </div>
           </div>
 
-          <div className="h-px bg-slate-850" />
+          <div className="h-px bg-slate-200" />
 
           {/* Strengths & Weaknesses */}
           <div className="space-y-3.5 text-xs">
             <div>
-              <span className="text-emerald-400 font-bold block mb-1">✓ Primary Advantage</span>
-              <p className="text-slate-300 font-light leading-relaxed">{currentVendor.strengths}</p>
+              <span className="text-teal-800 font-bold block mb-1">✓ Primary Advantage</span>
+              <p className="text-slate-600 font-light leading-relaxed">{currentVendor.strengths}</p>
             </div>
             <div>
-              <span className="text-brand-gold-light font-bold block mb-1">✗ Key Trade-off</span>
-              <p className="text-slate-300 font-light leading-relaxed">{currentVendor.tradeoffs}</p>
+              <span className="text-brand-gold-dark font-bold block mb-1">✗ Key Trade-off</span>
+              <p className="text-slate-600 font-light leading-relaxed">{currentVendor.tradeoffs}</p>
             </div>
             <div>
-              <span className="text-slate-400 font-bold block mb-1">Local Implementation Channels</span>
-              <p className="text-slate-300 font-light italic">{currentVendor.siPartners}</p>
+              <span className="text-slate-500 font-bold block mb-1">Local Implementation Channels</span>
+              <p className="text-slate-600 font-light italic">{currentVendor.siPartners}</p>
             </div>
           </div>
         </div>
