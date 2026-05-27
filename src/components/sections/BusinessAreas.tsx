@@ -64,7 +64,7 @@ export default function BusinessAreas() {
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 md:flex-row md:items-center">
         <div>
           <h2 className="text-xl font-bold text-brand-navy uppercase tracking-wide">Business Areas & AI Priorities</h2>
-          <p className="text-xs text-slate-500 mt-1">Mapping UDC's corporate scope to targeted high-impact AI use cases.</p>
+          <p className="text-xs text-slate-500 mt-1">Mapping UDC&apos;s corporate scope to targeted high-impact AI use cases.</p>
         </div>
         <div className="flex rounded-lg bg-slate-100 p-1 border border-slate-200 shadow-inner">
           <button

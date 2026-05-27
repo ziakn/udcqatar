@@ -87,10 +87,10 @@ export default function ExecutiveSummary({ onStart }: ExecutiveSummaryProps) {
               UDC works across ten business areas — including procurement, supplier onboarding, leasing, facilities, projects, finance, HR, employee performance, investor relations, and marketing. Each area handles many documents, decisions, and daily tasks. Today, this knowledge is spread out across emails, ERP systems, scanned PDFs, and the heads of individual staff members.
             </p>
             <p>
-              This proposal lays out a two-year plan to build one central <strong className="text-brand-navy font-semibold">Document & Data Hub</strong>, plus a set of AI chatbots and agents that use Retrieval-Augmented Generation (RAG). RAG simply means the AI looks up real UDC documents before it answers, so its replies are based on facts — not guesses.
+              This proposal lays out a two-year plan to build one central <strong className="text-brand-navy font-semibold">Document & Data Hub</strong>, plus a set of AI chatbots and agents that use Retrieval-Augmented Generation (RAG). RAG simply means the AI looks up real UDC documents before it answers, so its replies are based on facts, not guesses.
             </p>
             <p>
-              The AI will help staff draft RFPs, summarise contracts, sort maintenance requests, check invoices, guide property buyers, send deadline reminders, and measure how much time AI itself saves the team. Everything is built to follow Qatar's <strong className="text-brand-navy font-semibold">PDPL, QFMA, and CRA rules</strong>.
+              The AI will help staff draft RFPs, summarise contracts, sort maintenance requests, check invoices, guide property buyers, send deadline reminders, and measure how much time AI itself saves the team. Everything is built to follow Qatar&apos;s <strong className="text-brand-navy font-semibold">PDPL, QFMA, and CRA rules</strong>.
             </p>
           </div>
         </div>

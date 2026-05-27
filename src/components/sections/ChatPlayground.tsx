@@ -120,26 +120,25 @@ export default function ChatPlayground() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping]);
 
-  // Load initial welcome message for agent if empty
-  useEffect(() => {
-    if (messages[activeAgentId].length === 0) {
-      setMessages(prev => ({
-        ...prev,
-        [activeAgentId]: [
-          {
-            sender: "system",
-            text: `Agent initialized: ${currentAgent.name}. Prompt rules: ${currentAgent.systemPrompt}`,
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-          },
-          {
-            sender: "ai",
-            text: `Hello! I am the UDC ${currentAgent.name} engine. I look up verified Document Hub data before answering. Click a template prompt below or type your query.`,
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-          }
-        ]
-      }));
-    }
-  }, [activeAgentId, currentAgent]);
+  const getWelcomeMessages = (agent: Agent): Message[] => {
+    const timestamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    return [
+      {
+        sender: "system",
+        text: `Agent initialized: ${agent.name}. Prompt rules: ${agent.systemPrompt}`,
+        timestamp
+      },
+      {
+        sender: "ai",
+        text: `Hello! I am the UDC ${agent.name} engine. I look up verified Document Hub data before answering. Click a template prompt below or type your query.`,
+        timestamp
+      }
+    ];
+  };
+
+  const visibleMessages = messages[activeAgentId].length > 0
+    ? messages[activeAgentId]
+    : getWelcomeMessages(currentAgent);
 
   // Handle sending a message
   const handleSend = (text: string) => {
@@ -149,10 +148,13 @@ export default function ChatPlayground() {
     const userMsg: Message = { sender: "user", text, timestamp };
 
     // Append user message
-    setMessages(prev => ({
-      ...prev,
-      [activeAgentId]: [...prev[activeAgentId], userMsg]
-    }));
+    setMessages(prev => {
+      const existingMessages = prev[activeAgentId].length > 0 ? prev[activeAgentId] : getWelcomeMessages(currentAgent);
+      return {
+        ...prev,
+        [activeAgentId]: [...existingMessages, userMsg]
+      };
+    });
 
     setCustomInput("");
     setIsTyping(true);
@@ -247,7 +249,7 @@ export default function ChatPlayground() {
 
           {/* Chat Messages Body */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4 max-h-[380px] scrollbar-thin">
-            {messages[activeAgentId]?.map((msg, idx) => {
+            {visibleMessages.map((msg, idx) => {
               if (msg.sender === "system") {
                 return (
                   <div key={idx} className="flex justify-center">

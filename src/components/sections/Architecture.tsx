@@ -78,8 +78,9 @@ export default function Architecture() {
     { name: "Data pipelines", desc: "Pulls structured data from ERP/CRM and unstructured documents from drives; runs scanned files through OCR.", notes: "Executes on regular schedules", icon: "🔄" },
     { name: "Metadata catalogue", desc: "Tags each document by department, project, date, and confidentiality level.", notes: "Governs role-based access", icon: "🏷️" },
     { name: "Search & vector index", desc: "Maintains a real-time combined index supporting exact-match and concept-based queries.", notes: "The foundation of all RAG tools", icon: "🔍" },
-    { name: "Automatic summaries", desc: "Creates 5-bullet, abstract previews for large uploads (e.g. 30-page contracts).", notes: "Saved next to original files", icon: "📝" },
+    { name: "Automatic summaries", desc: "Creates short previews for new uploads (e.g. a 20-page contract becomes a 5-bullet brief).", notes: "Saved next to original files", icon: "📝" },
     { name: "Deadline scanner", desc: "Performs daily scans for expiring contracts, leases, permits, or insurance coverages.", notes: "Triggers WhatsApp/email alerts", icon: "⏰" },
+    { name: "Retention & archiving", desc: "Keeps documents for the right amount of time and deletes personal data once the legal period ends.", notes: "Required by PDPL", icon: "🗃️" },
     { name: "Access control & audit", desc: "Synchronizes permissions with active directory; logs searches, queries, and downloads.", notes: "Crucial for QFMA & compliance", icon: "🛡️" }
   ];
 

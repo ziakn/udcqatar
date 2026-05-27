@@ -23,11 +23,12 @@ export default function GovernancePrivacy() {
   const [activeTab, setActiveTab] = useState<"compliance" | "risks">("compliance");
 
   const pillars: Pillar[] = [
-    { title: "PDPL Data Minimization", desc: "Collects only essential customer, employee, and supplier records. Strips personal details immediately via anonymization pipeline.", law: "Qatar PDPL Law", icon: "🔒" },
-    { title: "PDPL Access & Erasure Rights", desc: "Supports individual requests to view, adjust, or delete their records within the Document Hub vector databases.", law: "Qatar PDPL Law", icon: "🗑️" },
-    { title: "QFMA Continuous Auditing", desc: "Logs every single AI query, citations used, final generated answer, and human reviewer identity for regulator audits.", law: "QFMA Governance", icon: "📜" },
-    { title: "CRA Cloud Sovereign Hosting", desc: "Aligns platform host nodes with CRA cloud frameworks, documenting a clear exit transition strategy to prevent vendor lock-in.", law: "CRA Cloud Policy", icon: "☁️" },
-    { title: "Human Oversight Lock", desc: "Ensures no AI suggestions regarding contracts, financials, or recruitment are executed without explicit human manager review.", law: "Corporate Governance", icon: "👥" }
+    { title: "PDPL Data Minimization", desc: "Collects only essential customer, employee, and supplier records, and keeps personal data only for as long as required.", law: "Qatar PDPL Law", icon: "🔒" },
+    { title: "PDPL Consent & Rights", desc: "Captures consent where it is the legal basis, supports withdrawal, and lets people request access to or deletion of their data.", law: "Qatar PDPL Law", icon: "🗑️" },
+    { title: "QFMA Continuous Auditing", desc: "Logs each AI answer with the user, time, prompt, source documents used, final answer, and reviewer identity.", law: "QFMA Governance", icon: "📜" },
+    { title: "CRA Cloud Policy", desc: "Follows CRA-approved hosting patterns and documents an exit plan for every cloud service.", law: "CRA Cloud Policy", icon: "☁️" },
+    { title: "Team-Level Staff Analytics", desc: "Shows performance numbers at team level only. No public personal scoreboards, with HR and Legal sign-off.", law: "PDPL + HR Governance", icon: "📊" },
+    { title: "Human Override", desc: "Requires manager review before AI suggestions affect contract awards, hires, approvals, or signed agreements.", law: "Corporate Governance", icon: "👥" }
   ];
 
   const risks: Risk[] = [
@@ -85,7 +86,7 @@ export default function GovernancePrivacy() {
       {/* Compliance Pillars Tab */}
       {activeTab === "compliance" && (
         <div className="space-y-6">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {pillars.map((pillar, idx) => (
               <div key={idx} className="rounded-xl border border-slate-200 bg-white p-5 space-y-4 hover:border-brand-gold/50 transition-all flex flex-col justify-between shadow-sm gold-border-glow">
                 <div className="space-y-2">

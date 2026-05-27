@@ -33,7 +33,7 @@ export default function VendorComparison() {
       name: "Microsoft Azure Stack",
       avatar: "☁️",
       desc: "Cloud-first, enterprise-grade AI architecture leveraging Microsoft's local Qatar datacenter infrastructure.",
-      rag: "Azure AI Search + Azure OpenAI (GPT-4o)",
+      rag: "Azure AI Search + Azure OpenAI",
       chatbot: "Azure AI Bot Service / Copilot Studio",
       whatsapp: "Twilio / MEEZA localized partner",
       analytics: "Power BI Pro / Premium",
@@ -47,7 +47,7 @@ export default function VendorComparison() {
       name: "Oracle Enterprise Stack",
       avatar: "🟥",
       desc: "Database-native vector tools optimized for companies with large legacy Oracle ERP installations.",
-      rag: "Oracle AI Vector Search (Database 23c/26.ai)",
+      rag: "Oracle AI Vector Search (26.ai)",
       chatbot: "Oracle Digital Assistant (ODA)",
       whatsapp: "Ooredoo / sovereign gateway provider",
       analytics: "Oracle Analytics Cloud (OAC)",
@@ -61,7 +61,7 @@ export default function VendorComparison() {
       name: "Open-Source / Best-of-Breed",
       avatar: "🔓",
       desc: "Custom-assembled architecture using open standards, vector databases, and self-hosted models.",
-      rag: "OpenSearch / Qdrant + hosted open weights LLM (Llama-3)",
+      rag: "OpenSearch / Pinecone / Weaviate + hosted LLM",
       chatbot: "Rasa / Botpress / LangChain framework",
       whatsapp: "Direct Meta Cloud API + custom gateway",
       analytics: "Metabase / Superset / Grafana",
@@ -144,7 +144,7 @@ export default function VendorComparison() {
           </div>
 
           <div className="mt-8 border-t border-slate-150 pt-4 text-[9px] text-slate-400 font-light leading-snug">
-            *Scores rated on suitability for UDC Qatar's requirements as of May 2026. Microsoft Azure is recommended due to local cloud presence and OpenAI capabilities.
+            *Scores rated on suitability for UDC Qatar&apos;s requirements as of May 2026. Microsoft Azure is recommended due to local cloud presence and OpenAI capabilities.
           </div>
         </div>
 

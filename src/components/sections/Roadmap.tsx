@@ -98,6 +98,8 @@ export default function Roadmap() {
   ];
 
   const currentPhase = phases.find(p => p.id === selectedPhaseId) || phases[0];
+  const monthCount = 24;
+  const ganttColumns = "160px repeat(24, minmax(26px, 1fr))";
 
   return (
     <div className="space-y-12">
@@ -119,10 +121,13 @@ export default function Roadmap() {
         <div className="rounded-2xl border border-slate-200 bg-white p-4 md:p-6 overflow-x-auto shadow-sm">
           <div className="min-w-[650px] space-y-4">
             {/* Timeline months header */}
-            <div className="grid grid-cols-25 border-b border-slate-200 pb-2 text-[9px] font-bold text-slate-400 uppercase tracking-widest text-center">
-              <div className="col-span-5 text-left pl-2 text-slate-500">Program Phase</div>
-              {Array.from({ length: 20 }, (_, idx) => (
-                <div key={idx} className="col-span-1 border-l border-slate-200">
+            <div
+              className="grid border-b border-slate-200 pb-2 text-[9px] font-bold text-slate-400 uppercase tracking-widest text-center"
+              style={{ gridTemplateColumns: ganttColumns }}
+            >
+              <div className="text-left pl-2 text-slate-500">Program Phase</div>
+              {Array.from({ length: monthCount }, (_, idx) => (
+                <div key={idx} className="border-l border-slate-200">
                   M{idx + 1}
                 </div>
               ))}
@@ -132,18 +137,18 @@ export default function Roadmap() {
             <div className="space-y-3.5 pt-2">
               {phases.map((phase) => {
                 const isSelected = selectedPhaseId === phase.id;
-                // Calculate columns
-                // Offset col is start of month + 4 (since label is first 5 columns)
-                // Col span is end - start + 1
-                const colStart = phase.months.start + 5;
                 const colSpan = phase.months.end - phase.months.start + 1;
 
                 return (
-                  <div key={phase.id} className="grid grid-cols-25 items-center">
+                  <div
+                    key={phase.id}
+                    className="grid items-center"
+                    style={{ gridTemplateColumns: ganttColumns }}
+                  >
                     {/* Phase Label Button */}
                     <button
                       onClick={() => setSelectedPhaseId(phase.id)}
-                      className={`col-span-5 text-left text-xs font-bold truncate pr-2 focus:outline-none cursor-pointer hover:text-brand-gold transition-colors ${
+                      className={`text-left text-xs font-bold truncate pr-2 focus:outline-none cursor-pointer hover:text-brand-gold transition-colors ${
                         isSelected ? "text-brand-navy font-extrabold" : "text-slate-500"
                       }`}
                     >
@@ -151,12 +156,12 @@ export default function Roadmap() {
                     </button>
 
                     {/* Gantt Bar */}
-                    <div className="col-span-20 relative h-6 bg-slate-50 rounded flex items-center border border-slate-100">
+                    <div className="relative h-6 bg-slate-50 rounded flex items-center border border-slate-100">
                       <button
                         onClick={() => setSelectedPhaseId(phase.id)}
                         style={{
-                          gridColumnStart: colStart - 5,
-                          gridColumnEnd: colStart - 5 + colSpan
+                          left: `${((phase.months.start - 1) / monthCount) * 100}%`,
+                          width: `${(colSpan / monthCount) * 100}%`
                         }}
                         className={`absolute h-4 rounded transition-all duration-300 cursor-pointer ${
                           isSelected

@@ -61,7 +61,7 @@ export default function PerformanceTracking() {
             <div className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-brand-gold px-1.5 py-0.5 text-[8px] font-extrabold uppercase text-brand-navy-dark">AI engine</div>
             <span className="text-2xl">🏷️</span>
             <h4 className="font-bold text-brand-navy text-xs">02. Task Classifier</h4>
-            <p className="text-[10px] text-slate-550 leading-tight font-light">AI auto-categorizes tasks (e.g. "writing report").</p>
+            <p className="text-[10px] text-slate-550 leading-tight font-light">AI auto-categorizes tasks, such as writing reports.</p>
           </div>
 
           <div className="flex items-center justify-center text-slate-400 font-bold">➔</div>
@@ -77,7 +77,7 @@ export default function PerformanceTracking() {
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs text-slate-650 font-light flex items-start gap-2.5">
           <span className="text-base">🔒</span>
           <div>
-            <strong className="text-brand-navy font-semibold">Strict Rules:</strong> No keystroke logging. No screen recording. No individual performance leaderboards. Dashboards show department levels only (e.g. Procurement Team), answering board questions like "Where are bottlenecks?" and "Which AI tool saves the most time?"
+            <strong className="text-brand-navy font-semibold">Strict Rules:</strong> No keystroke logging. No screen recording. No individual performance leaderboards. Dashboards show department levels only, answering board questions like where bottlenecks are and which AI tool saves the most time.
           </div>
         </div>
       </div>
