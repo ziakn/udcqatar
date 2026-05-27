@@ -92,14 +92,14 @@ export default function VendorComparison() {
       </div>
 
       {/* Vendor Selector Tabs */}
-      <div className="grid grid-cols-3 gap-3 p-1 rounded-xl bg-slate-100 border border-slate-200">
+      <div className="grid gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200 sm:grid-cols-3 sm:gap-3">
         {vendors.map((v) => {
           const isSelected = selectedVendor === v.id;
           return (
             <button
               key={v.id}
               onClick={() => setSelectedVendor(v.id)}
-              className={`p-4 rounded-lg border transition-all text-center flex flex-col items-center gap-1.5 cursor-pointer focus:outline-none ${
+              className={`p-3 sm:p-4 rounded-lg border transition-all text-left sm:text-center flex flex-row sm:flex-col items-center gap-2 sm:gap-1.5 cursor-pointer focus:outline-none ${
                 isSelected
                   ? "bg-white border-brand-gold text-brand-navy shadow-sm"
                   : "bg-transparent border-transparent text-slate-500 hover:text-brand-navy hover:border-slate-200"

@@ -199,9 +199,9 @@ export default function ChatPlayground() {
         <p className="text-sm text-slate-500">Try out the 4 sample RAG chatbots. Experience the strict source citation guidelines firsthand.</p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-4 h-[600px]">
+      <div className="grid gap-4 lg:grid-cols-4 lg:h-[600px]">
         {/* Agent Switcher Sidebar */}
-        <div className="lg:col-span-1 flex flex-col gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3 h-full overflow-y-auto">
+        <div className="lg:col-span-1 flex gap-2 overflow-x-auto bg-slate-50 border border-slate-200 rounded-xl p-3 lg:h-full lg:flex-col lg:overflow-y-auto">
           <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-2 pl-1">Target AI Agents</span>
           {agents.map((agent) => {
             const isSelected = activeAgentId === agent.id;
@@ -209,7 +209,7 @@ export default function ChatPlayground() {
               <button
                 key={agent.id}
                 onClick={() => setActiveAgentId(agent.id)}
-                className={`w-full text-left p-3 rounded-lg border transition-all text-xs cursor-pointer ${
+                className={`min-w-[220px] lg:min-w-0 lg:w-full text-left p-3 rounded-lg border transition-all text-xs cursor-pointer ${
                   isSelected
                     ? "bg-white border-brand-gold text-brand-navy shadow-sm"
                     : "bg-transparent border-transparent text-slate-500 hover:bg-slate-100 hover:text-brand-navy"
@@ -228,10 +228,10 @@ export default function ChatPlayground() {
         </div>
 
         {/* Chat Window Interface */}
-        <div className="lg:col-span-3 border border-slate-200 bg-white rounded-xl flex flex-col h-full relative overflow-hidden shadow-sm">
+        <div className="lg:col-span-3 border border-slate-200 bg-white rounded-xl flex flex-col h-[70vh] min-h-[520px] lg:h-full relative overflow-hidden shadow-sm">
           
           {/* Chat Window Header */}
-          <div className="border-b border-slate-150 bg-slate-50 p-4 flex justify-between items-center">
+          <div className="border-b border-slate-150 bg-slate-50 p-3 sm:p-4 flex justify-between items-center gap-3">
             <div className="flex items-center gap-2.5">
               <span className="text-2xl">{currentAgent.avatar}</span>
               <div>
@@ -248,7 +248,7 @@ export default function ChatPlayground() {
           </div>
 
           {/* Chat Messages Body */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 max-h-[380px] scrollbar-thin">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4 scrollbar-thin">
             {visibleMessages.map((msg, idx) => {
               if (msg.sender === "system") {
                 return (
@@ -263,7 +263,7 @@ export default function ChatPlayground() {
               const isAI = msg.sender === "ai";
               return (
                 <div key={idx} className={`flex ${isAI ? "justify-start" : "justify-end"}`}>
-                  <div className={`max-w-[80%] rounded-xl px-4 py-3 text-xs space-y-2 leading-relaxed ${
+                  <div className={`max-w-[92%] sm:max-w-[80%] rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 text-xs space-y-2 leading-relaxed ${
                     isAI 
                       ? "bg-slate-50 text-slate-700 border border-slate-200 rounded-tl-none" 
                       : "bg-brand-gold-light/60 text-brand-navy border border-brand-gold/30 rounded-tr-none"
@@ -324,7 +324,7 @@ export default function ChatPlayground() {
                 if (e.key === "Enter" && !isTyping) handleSend(customInput);
               }}
               disabled={isTyping}
-              className="flex-1 rounded-lg border border-slate-205 bg-white px-4 py-2.5 text-xs text-brand-navy placeholder-slate-400 focus:outline-none focus:border-brand-gold transition-colors disabled:opacity-50"
+              className="min-w-0 flex-1 rounded-lg border border-slate-205 bg-white px-3 sm:px-4 py-2.5 text-xs text-brand-navy placeholder-slate-400 focus:outline-none focus:border-brand-gold transition-colors disabled:opacity-50"
             />
             <button
               onClick={() => handleSend(customInput)}

@@ -119,7 +119,7 @@ export default function Roadmap() {
         <div className="text-xs uppercase font-bold text-slate-500 tracking-wider">24-Month Project Timeline Gantt Chart</div>
         
         <div className="rounded-2xl border border-slate-200 bg-white p-4 md:p-6 overflow-x-auto shadow-sm">
-          <div className="min-w-[650px] space-y-4">
+          <div className="min-w-[840px] space-y-4">
             {/* Timeline months header */}
             <div
               className="grid border-b border-slate-200 pb-2 text-[9px] font-bold text-slate-400 uppercase tracking-widest text-center"
@@ -184,13 +184,13 @@ export default function Roadmap() {
         {/* Phase Details Card */}
         <div className="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-sm">
           <div className="space-y-5">
-            <div className="flex justify-between items-start">
+            <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start">
               <div>
                 <span className="text-[10px] uppercase font-bold text-brand-gold tracking-widest block">Phase Details Lookup</span>
                 <h3 className="text-xl font-bold text-brand-navy mt-1">P{currentPhase.id}. {currentPhase.name}</h3>
                 <span className="text-xs text-slate-500 font-light italic mt-0.5">{currentPhase.duration}</span>
               </div>
-              <span className="text-xs bg-slate-50 border border-slate-200 px-3 py-1 rounded-md text-slate-700 font-medium">
+              <span className="w-fit text-xs bg-slate-50 border border-slate-200 px-3 py-1 rounded-md text-slate-700 font-medium">
                 {currentPhase.id === 7 ? "Covered in Above" : `Budget: QAR ${currentPhase.budgetMin} – ${currentPhase.budgetMax} M`}
               </span>
             </div>
@@ -216,7 +216,7 @@ export default function Roadmap() {
 
               <div>
                 <h4 className="text-xs font-bold text-brand-navy uppercase tracking-wider mb-1">Key Deliverable</h4>
-                <p className="text-teal-700 text-xs font-bold bg-teal-50 border border-teal-200/50 px-2 py-1.5 rounded inline-block">
+                <p className="text-teal-700 text-xs font-bold bg-teal-50 border border-teal-200/50 px-2 py-1.5 rounded block sm:inline-block">
                   🏁 {currentPhase.deliverable}
                 </p>
               </div>

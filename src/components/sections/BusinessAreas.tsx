@@ -66,10 +66,10 @@ export default function BusinessAreas() {
           <h2 className="text-xl font-bold text-brand-navy uppercase tracking-wide">Business Areas & AI Priorities</h2>
           <p className="text-xs text-slate-500 mt-1">Mapping UDC&apos;s corporate scope to targeted high-impact AI use cases.</p>
         </div>
-        <div className="flex rounded-lg bg-slate-100 p-1 border border-slate-200 shadow-inner">
+        <div className="grid grid-cols-2 rounded-lg bg-slate-100 p-1 border border-slate-200 shadow-inner sm:flex">
           <button
             onClick={() => setActiveTab("areas")}
-            className={`rounded px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+            className={`rounded px-3 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
               activeTab === "areas"
                 ? "bg-brand-gold text-brand-navy-dark shadow-sm"
                 : "text-slate-550 hover:text-brand-navy"
@@ -79,7 +79,7 @@ export default function BusinessAreas() {
           </button>
           <button
             onClick={() => setActiveTab("cases")}
-            className={`rounded px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+            className={`rounded px-3 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
               activeTab === "cases"
                 ? "bg-brand-gold text-brand-navy-dark shadow-sm"
                 : "text-slate-550 hover:text-brand-navy"
@@ -95,12 +95,12 @@ export default function BusinessAreas() {
         <div className="space-y-6">
           <div className="grid gap-8 lg:grid-cols-3">
             {/* Areas Sidebar */}
-            <div className="lg:col-span-1 space-y-2 max-h-[500px] overflow-y-auto pr-2 scrollbar-thin">
+            <div className="lg:col-span-1 flex gap-2 overflow-x-auto pb-1 lg:block lg:max-h-[500px] lg:space-y-2 lg:overflow-y-auto lg:pr-2 scrollbar-thin">
               {areas.map((area) => (
                 <button
                   key={area.id}
                   onClick={() => setSelectedArea(area.id)}
-                  className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
+                  className={`min-w-[210px] lg:min-w-0 lg:w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
                     selectedArea === area.id
                       ? "bg-white border-brand-gold text-brand-navy shadow-sm"
                       : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-brand-navy"
@@ -113,11 +113,11 @@ export default function BusinessAreas() {
             </div>
 
             {/* Area Details View */}
-            <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 md:p-8 flex flex-col justify-between shadow-xs">
+            <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white p-5 md:p-8 flex flex-col justify-between shadow-xs">
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
                   <span className="text-4xl">{currentArea.icon}</span>
-                  <h3 className="text-2xl font-bold text-brand-navy">{currentArea.name}</h3>
+                  <h3 className="text-xl md:text-2xl font-bold text-brand-navy">{currentArea.name}</h3>
                 </div>
                 
                 <div className="h-px bg-slate-200" />
@@ -135,7 +135,7 @@ export default function BusinessAreas() {
                 </div>
               </div>
 
-              <div className="mt-8 border-t border-slate-200 pt-4 flex justify-between items-center text-xs text-slate-500">
+              <div className="mt-8 border-t border-slate-200 pt-4 flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center text-xs text-slate-500">
                 <span>UDC Corporate Schema</span>
                 <span className="text-brand-gold-dark font-semibold">Click another area to inspect</span>
               </div>
@@ -162,7 +162,7 @@ export default function BusinessAreas() {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-bold text-brand-navy uppercase tracking-wider">Impact-Effort Priority Matrix</span>
-                <div className="flex gap-4 text-xs font-semibold">
+                <div className="hidden sm:flex gap-4 text-xs font-semibold">
                   <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Quick Win</span>
                   <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-brand-gold" /> Strategic Bet</span>
                   <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-blue-500" /> Fill-in</span>
@@ -170,7 +170,7 @@ export default function BusinessAreas() {
               </div>
 
               {/* The interactive SVG plot */}
-              <div className="relative aspect-[16/10] w-full border border-slate-200 bg-slate-50 rounded-xl p-6 select-none overflow-hidden">
+              <div className="relative aspect-square sm:aspect-[16/10] w-full border border-slate-200 bg-slate-50 rounded-xl p-4 sm:p-6 select-none overflow-hidden">
                 {/* Quadrants labels overlay */}
                 <div className="absolute top-4 left-4 pointer-events-none">
                   <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-600/60">Quick Wins</span>
@@ -238,7 +238,7 @@ export default function BusinessAreas() {
               </div>
 
               {/* Axes labels */}
-              <div className="flex justify-between items-center text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-2 px-1">
+              <div className="hidden sm:flex justify-between items-center text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-2 px-1">
                 <span>← Low Effort (Fast to Build)</span>
                 <span>Effort / Complexity</span>
                 <span>High Effort (Hard to Build) →</span>

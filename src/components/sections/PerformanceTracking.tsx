@@ -48,14 +48,14 @@ export default function PerformanceTracking() {
           <p className="text-xs text-slate-500 mt-1">Staff logs their work normally. Names and identifiers are stripped instantly before any analytics are stored.</p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-5 text-center">
+        <div className="grid gap-3 text-center sm:grid-cols-3 md:grid-cols-5">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
             <span className="text-2xl">📋</span>
             <h4 className="font-bold text-brand-navy text-xs">01. Staff Logs</h4>
             <p className="text-[10px] text-slate-500 leading-tight font-light">Staff submit timesheets & ticket logs.</p>
           </div>
 
-          <div className="flex items-center justify-center text-slate-400 font-bold">➔</div>
+          <div className="hidden items-center justify-center text-slate-400 font-bold md:flex">➔</div>
 
           <div className="rounded-xl border border-brand-gold/30 bg-brand-gold-light/25 p-4 space-y-1 relative">
             <div className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-brand-gold px-1.5 py-0.5 text-[8px] font-extrabold uppercase text-brand-navy-dark">AI engine</div>
@@ -64,7 +64,7 @@ export default function PerformanceTracking() {
             <p className="text-[10px] text-slate-550 leading-tight font-light">AI auto-categorizes tasks, such as writing reports.</p>
           </div>
 
-          <div className="flex items-center justify-center text-slate-400 font-bold">➔</div>
+          <div className="hidden items-center justify-center text-slate-400 font-bold md:flex">➔</div>
 
           <div className="rounded-xl border border-red-200 bg-red-50/50 p-4 space-y-1 relative">
             <div className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-red-500 px-1.5 py-0.5 text-[8px] font-extrabold uppercase text-white">Anonymizer</div>
@@ -92,7 +92,7 @@ export default function PerformanceTracking() {
           <div className="space-y-5">
             {/* Slider 1: Employees */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-semibold">
+              <div className="flex flex-col gap-1 sm:flex-row sm:justify-between text-xs font-semibold">
                 <span className="text-slate-600">Active Staff in Scope</span>
                 <span className="text-brand-gold-dark">{employeeCount} employees</span>
               </div>
@@ -113,7 +113,7 @@ export default function PerformanceTracking() {
 
             {/* Slider 2: Monthly Salary */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-semibold">
+              <div className="flex flex-col gap-1 sm:flex-row sm:justify-between text-xs font-semibold">
                 <span className="text-slate-600">Average Monthly Salary</span>
                 <span className="text-brand-gold-dark">QAR {avgSalary.toLocaleString()}</span>
               </div>
@@ -134,7 +134,7 @@ export default function PerformanceTracking() {
 
             {/* Slider 3: Routine Task Percentage */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-semibold">
+              <div className="flex flex-col gap-1 sm:flex-row sm:justify-between text-xs font-semibold">
                 <span className="text-slate-600">Time Spent on Routine / Document Tasks</span>
                 <span className="text-brand-gold-dark">{routinePercentage}% of workday</span>
               </div>
@@ -155,7 +155,7 @@ export default function PerformanceTracking() {
 
             {/* Slider 4: Time saved */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-semibold">
+              <div className="flex flex-col gap-1 sm:flex-row sm:justify-between text-xs font-semibold">
                 <span className="text-slate-600">Expected AI Time Savings on Routine Tasks</span>
                 <span className="text-brand-gold-dark">{aiSavings}% saved</span>
               </div>
@@ -192,7 +192,7 @@ export default function PerformanceTracking() {
             <div className="space-y-5">
               <div className="space-y-1">
                 <span className="text-xs text-slate-300">Total Hours Reclaimed / Month</span>
-                <p className="text-2xl font-bold text-white">
+                <p className="text-xl sm:text-2xl font-bold text-white">
                   {(monthlySavedHoursPerEmployee * employeeCount).toLocaleString(undefined, { maximumFractionDigits: 0 })} hrs
                   <span className="text-xs text-slate-400 font-light block mt-0.5">
                     ({monthlySavedHoursPerEmployee.toFixed(1)} hours per staff member)
@@ -202,7 +202,7 @@ export default function PerformanceTracking() {
 
               <div className="space-y-1">
                 <span className="text-xs text-slate-300">Estimated Annual ROI Value</span>
-                <p className="text-3xl font-extrabold text-brand-gold-light tracking-tight">
+                <p className="text-2xl sm:text-3xl font-extrabold text-brand-gold-light tracking-tight">
                   QAR {totalAnnualSavings.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                   <span className="text-xs text-slate-400 font-light block mt-0.5">
                     (QAR {totalMonthlySavings.toLocaleString(undefined, { maximumFractionDigits: 0 })} saved monthly)
@@ -233,8 +233,8 @@ export default function PerformanceTracking() {
         <div className="grid gap-4 md:grid-cols-2">
           {tasks.map((task, idx) => (
             <div key={idx} className="rounded-xl border border-slate-200 bg-white p-5 space-y-3 shadow-xs hover:border-brand-gold transition-all">
-              <div className="flex justify-between items-start">
-                <h4 className="text-xs font-bold text-brand-navy max-w-[70%]">{task.name}</h4>
+              <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start">
+                <h4 className="text-xs font-bold text-brand-navy sm:max-w-[70%]">{task.name}</h4>
                 <span className="text-[10px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                   {task.saved} Saved
                 </span>

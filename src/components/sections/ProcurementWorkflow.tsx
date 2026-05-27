@@ -93,14 +93,14 @@ export default function ProcurementWorkflow() {
         <div className="text-[10px] uppercase font-bold text-slate-550 tracking-wider">Interactive 5-Stage Assisted Procurement Process</div>
         
         {/* Step Buttons */}
-        <div className="grid grid-cols-5 gap-2 border-b border-slate-200 pb-4">
+        <div className="flex gap-2 overflow-x-auto border-b border-slate-200 pb-4 md:grid md:grid-cols-5">
           {workflow.map((step) => {
             const isSelected = activeStage === step.stage;
             return (
               <button
                 key={step.stage}
                 onClick={() => setActiveStage(step.stage)}
-                className={`text-center py-3 rounded-lg border transition-all cursor-pointer ${
+                className={`min-w-[130px] text-center py-3 rounded-lg border transition-all cursor-pointer md:min-w-0 ${
                   isSelected
                     ? "bg-white border-brand-gold text-brand-navy shadow-sm scale-102"
                     : "bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-brand-navy"
@@ -140,7 +140,7 @@ export default function ProcurementWorkflow() {
               <h3 className="text-lg font-bold text-brand-navy">{currentStep.aiTitle}</h3>
               <p className="text-slate-650 text-xs font-light leading-relaxed">{currentStep.aiDesc}</p>
             </div>
-            <div className="mt-8 border-t border-slate-100 pt-3 flex justify-between items-center text-[10px]">
+            <div className="mt-8 border-t border-slate-100 pt-3 flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center text-[10px]">
               <span className="text-brand-gold-dark font-extrabold uppercase">{currentStep.kpiGain}</span>
               <span className="text-slate-500 italic">Automated routine pipeline work</span>
             </div>
