@@ -81,7 +81,7 @@ export default function BriefingDashboard() {
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-background text-brand-navy font-sans">
-      
+
       {/* Sidebar Navigation */}
       <aside className="hidden md:flex flex-col w-[280px] shrink-0 border-r border-slate-200 bg-brand-navy p-5 justify-between relative z-20">
         <div className="space-y-6">
@@ -104,11 +104,10 @@ export default function BriefingDashboard() {
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                    isActive
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${isActive
                       ? "bg-brand-gold text-brand-navy-dark border-l-2 border-brand-gold-dark shadow"
                       : "text-slate-400 hover:text-slate-200 hover:bg-white/5"
-                  }`}
+                    }`}
                 >
                   <span className="text-sm">{item.icon}</span>
                   <span className="truncate">{item.label}</span>
@@ -123,21 +122,19 @@ export default function BriefingDashboard() {
           <div className="rounded-lg bg-brand-navy-dark/40 border border-brand-navy/40 p-2 text-center flex">
             <button
               onClick={() => setViewMode("dashboard")}
-              className={`flex-1 text-[10px] font-bold uppercase py-1.5 rounded transition-all cursor-pointer ${
-                viewMode === "dashboard"
+              className={`flex-1 text-[10px] font-bold uppercase py-1.5 rounded transition-all cursor-pointer ${viewMode === "dashboard"
                   ? "bg-brand-gold text-brand-navy-dark shadow"
                   : "text-slate-450 hover:text-white"
-              }`}
+                }`}
             >
               Portal View
             </button>
             <button
               onClick={() => setViewMode("presentation")}
-              className={`flex-1 text-[10px] font-bold uppercase py-1.5 rounded transition-all cursor-pointer ${
-                viewMode === "presentation"
+              className={`flex-1 text-[10px] font-bold uppercase py-1.5 rounded transition-all cursor-pointer ${viewMode === "presentation"
                   ? "bg-brand-gold text-brand-navy-dark shadow"
                   : "text-slate-450 hover:text-white"
-              }`}
+                }`}
             >
               Slide Deck
             </button>
@@ -151,7 +148,7 @@ export default function BriefingDashboard() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 h-full relative z-10 overflow-hidden">
-        
+
         {/* Top Header Bar */}
         <header className="border-b border-slate-200 bg-white px-6 py-4 flex items-center justify-between shrink-0 shadow-xs">
           <div className="flex items-center gap-3">
@@ -170,26 +167,25 @@ export default function BriefingDashboard() {
             <span className="hidden sm:inline bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded text-slate-600 uppercase tracking-wider">
               May 2026
             </span>
-            <span className="bg-red-50 border border-red-100 px-2.5 py-0.5 rounded text-red-600 uppercase tracking-wider font-extrabold">
+            {/* <span className="bg-red-50 border border-red-100 px-2.5 py-0.5 rounded text-red-600 uppercase tracking-wider font-extrabold">
               Confidential
-            </span>
+            </span> */}
           </div>
         </header>
 
         {/* Content Wrapper */}
         <main className="flex-1 overflow-y-auto p-6 md:p-8 bg-background relative scrollbar-thin">
-          
+
           {/* Mobile navigation quick slider */}
           <div className="md:hidden flex overflow-x-auto gap-2 pb-4 mb-4 border-b border-slate-200 scrollbar-none">
             {menuItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-all ${
-                  activeTab === item.id
+                className={`rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-all ${activeTab === item.id
                     ? "bg-brand-gold text-brand-navy-dark"
                     : "bg-white text-slate-600 border border-slate-200"
-                }`}
+                  }`}
               >
                 {item.icon} {item.shortLabel}
               </button>
@@ -199,7 +195,7 @@ export default function BriefingDashboard() {
           {/* Presentation Slide View Shell */}
           {viewMode === "presentation" ? (
             <div className="min-h-[500px] flex flex-col justify-between">
-              
+
               {/* Actual Section Content */}
               <div className="flex-1 pb-12">
                 {renderSection()}
@@ -221,9 +217,8 @@ export default function BriefingDashboard() {
                     <button
                       key={item.id}
                       onClick={() => setActiveTab(item.id)}
-                      className={`h-2 w-2 rounded-full transition-all cursor-pointer ${
-                        activeTab === item.id ? "bg-brand-gold w-4" : "bg-slate-300 hover:bg-slate-400"
-                      }`}
+                      className={`h-2 w-2 rounded-full transition-all cursor-pointer ${activeTab === item.id ? "bg-brand-gold w-4" : "bg-slate-300 hover:bg-slate-400"
+                        }`}
                     />
                   ))}
                 </div>

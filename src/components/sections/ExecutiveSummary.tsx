@@ -21,15 +21,15 @@ export default function ExecutiveSummary({ onStart }: ExecutiveSummaryProps) {
       {/* Hero / Cover Panel */}
       <div className="relative overflow-hidden rounded-2xl border border-brand-navy-dark bg-gradient-to-br from-brand-navy to-brand-navy-dark p-8 md:p-12 shadow-md">
         <div className="absolute right-0 top-0 h-64 w-64 bg-radial from-brand-gold/5 to-transparent blur-3xl pointer-events-none" />
-        
+
         <div className="relative z-10 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded bg-brand-gold/20 border border-brand-gold/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-gold-light">
               Strategic Proposal
             </span>
-            <span className="rounded bg-red-500/20 border border-red-500/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-red-300">
+            {/* <span className="rounded bg-red-500/20 border border-red-500/30 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-red-300">
               Confidential — Board Level
-            </span>
+            </span> */}
           </div>
 
           <div className="space-y-2">
